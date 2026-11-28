@@ -110,5 +110,6 @@
 | תאריך | פורמט | רשת | קישור |
 |-------|--------|-----|--------|
 | 22.10.2026 16:00 | קרוסלה 12 אורך - פרויקט מלא (בטון חשוף) | אינסטגרם (Collab) · פייסבוק · גוגל ביזנס | [אינסטגרם](https://www.instagram.com/p/DezDC8ClY0d/) · `content/posts/2026-10-22-reut-zilberberg-full/` |
+| 28.11.2026 20:00 | 🎬 רילס - הסרטון של אלעד (`Video 2`: הסלון, המדרגות, פינת האוכל) | אינסטגרם (רילס, Collab) · פייסבוק (רילס) · גוגל ביזנס | [אינסטגרם](https://www.instagram.com/reel/DgS29mkCsKJ/) · `content/posts/2026-11-28-reut-video-reel/` |
 
 > ✅ **פורסם 22.10.2026:** `Designer/104` · `Interior/07` · `Interior/01` · `Interior/22` · `Designer/114` · `Designer/109` · `Interior/19` · `Designer/117` · `Interior/43` · `Details/91` · `Interior/62` · `Details/81`. נרשם ב-`history.md`.
