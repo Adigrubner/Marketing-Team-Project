@@ -1,0 +1,608 @@
+{
+  "client": "Elad Grubner Photography",
+  "reportDate": "2026-11-29",
+  "weekStart": "2026-11-22",
+  "weekEnd": "2026-11-28",
+  "generatedAt": "29.11.2026 ~07:00",
+  "pageUrl": "https://claude.ai/artifact/V3MyYrJgfbnyQasLkCHKq7",
+  "headline": "שבוע בינוני (395 לפוסט, ‎-24% מול 521), עם סוף חזק: פינת האוכל של לינוי (שישי 9:00) - 776 אחרי יומיים, 6 תגובות ו-4 שיתופים, ו-5 מעצבות שהגיבו; חדר הטלוויזיה של עליא - 660. תחילת השבוע (ענבל, רילס בלה, שירן) - 181-254. ניסיון השעות הסתיים: 18:00 החלשה (4 פוסטים, ממוצע 200), 20:00 החזקה.",
+  "account": {
+    "followers": 2662,
+    "followersChange": 8
+  },
+  "baseline": {
+    "avgReach": 521,
+    "periodLabel": "30 הימים שלפני 22.11 (25 פוסטים ורילס, בלי שירן 30.10) · קרוסלות בלבד 491 · בלי הרילס של עליא - 453"
+  },
+  "week": {
+    "posts": 6,
+    "postsNote": "6 פוסטים (רביעי 25.11 - בלי פוסט). 2 רילסים של אלעד (בלה, רעות). עליא (2.4 ימים), לינוי (יומיים) ורעות (9 שעות) עוד צעירים",
+    "avgReach": 395,
+    "avgReachVsBaseline": -24,
+    "savesShares": 11
+  },
+  "posts": [
+    {
+      "date": "2026-11-22",
+      "time": "18:08",
+      "format": "קרוסלה (10 רוחב)",
+      "title": "ענבל קרקו - תל אביב (פרויקט מלא)",
+      "url": "https://www.instagram.com/p/DgDMva_D8R0/",
+      "reach": 181,
+      "likes": 5,
+      "comments": 2,
+      "saves": 0,
+      "shares": null,
+      "follows": 0,
+      "vsAvg": -65,
+      "young": false,
+      "note": "458 צפיות. Collab אושר - ובכל זאת החלשה של השבוע. ענבל לא הגיבה; תגובה אחת של מישהי אחרת. 18:00 ביום ראשון."
+    },
+    {
+      "date": "2026-11-23",
+      "time": "07:31",
+      "format": "🎬 רילס - וידאו של אלעד (45 שנ׳, המוזיקה שלו)",
+      "title": "בלה חננייב - שדרות (רילס)",
+      "url": "https://www.instagram.com/reel/DgEojyABSwu/",
+      "reach": 254,
+      "likes": 4,
+      "comments": 2,
+      "saves": 0,
+      "shares": 0,
+      "follows": null,
+      "vsAvg": -51,
+      "young": false,
+      "note": "376 צפיות, 26.1% מעל 3 שניות (הנמוך מרילסי הווידאו), 6.6 שנ׳ צפייה. Collab אושר, בלה הגיבה ועוד מעצבת (אורטל אביטבול). 7:30 בבוקר."
+    },
+    {
+      "date": "2026-11-24",
+      "time": "18:11",
+      "format": "קרוסלה (9 אורך)",
+      "title": "שירן פורת - פתח תקווה (פרויקט מלא)",
+      "url": "https://www.instagram.com/p/DgIWmHUlQ8H/",
+      "reach": 223,
+      "likes": 14,
+      "comments": 2,
+      "saves": 0,
+      "shares": null,
+      "follows": 0,
+      "vsAvg": -57,
+      "young": false,
+      "note": "565 צפיות. **Collab לא אושר** (בראש הפוסט רק אלעד, אף שמטריקול קבע בלי שגיאה). שירן הגיבה, וגם ענת וייסברג. עבר מ-12:30 ל-18:00 כי לא אושר בזמן. לא הופץ בקבוצות תגובות (לא כמו 30.10)."
+    },
+    {
+      "date": "2026-11-26",
+      "time": "20:09",
+      "format": "קרוסלה קצרה (5 רוחב)",
+      "title": "עליא גפארי - חדר טלוויזיה",
+      "url": "https://www.instagram.com/p/DgNts6yFYFd/",
+      "reach": 660,
+      "likes": 7,
+      "comments": 0,
+      "saves": 3,
+      "shares": 1,
+      "follows": 0,
+      "vsAvg": 27,
+      "young": true,
+      "note": "בת 2.4 ימים. 1,173 צפיות. **בלי Collab** (לא אושר) ובלי תגובות - ובכל זאת מעל הממוצע: רוב החשיפה מלא-עוקבים (515 ב-26.11). נושא חדש בפיד (חדר טלוויזיה), 20:00."
+    },
+    {
+      "date": "2026-11-27",
+      "time": "09:03",
+      "format": "קרוסלה קצרה (5 אורך)",
+      "title": "לינוי כהן - פינת אוכל, מזכרת בתיה (שישי)",
+      "url": "https://www.instagram.com/p/DgPGVkhlWt-/",
+      "reach": 776,
+      "likes": 29,
+      "comments": 6,
+      "saves": 1,
+      "shares": 4,
+      "follows": 0,
+      "vsAvg": 49,
+      "young": true,
+      "note": "⭐ בת יומיים. 1,822 צפיות. Collab אושר, לינוי הגיבה, ועוד 5 מעצבות הגיבו (תהילה שרגא, עדן ויזל, אן מרטין ועוד). הפוסט הראשון של לינוי לבד - אחרי פעמיים בלי Collab בפוסטים המשותפים. שישי 9:00 - שוב פתיחה חזקה."
+    },
+    {
+      "date": "2026-11-28",
+      "time": "20:06",
+      "format": "🎬 רילס - וידאו של אלעד (27 שנ׳, המוזיקה שלו)",
+      "title": "רעות זילברברג - גבעת שמואל (מוצ\"ש)",
+      "url": "https://www.instagram.com/reel/DgS29mkCsKJ/",
+      "reach": 273,
+      "likes": 17,
+      "comments": 1,
+      "saves": 2,
+      "shares": 0,
+      "follows": null,
+      "vsAvg": null,
+      "young": true,
+      "note": "תמונת מצב אחרי ~9 שעות - בלי מסקנות. 404 צפיות, **34.7% מעל 3 שניות**, 7.5 שנ׳. Collab אושר, רעות הגיבה. **הפתיחה הכי חזקה של רילס במוצ\"ש** (שאגא 83, יערה 149 באותו שלב). ניתוח מלא ב-6.12."
+    }
+  ],
+  "star": {
+    "title": "לינוי כהן - פינת אוכל (שישי 27.11, 9:00)",
+    "why": "776 אחרי יומיים בלבד (‎+49% מול 521), 6 תגובות - 5 מהן של מעצבות אחרות - ו-4 שיתופים. Collab אושר ולינוי הגיבה. קצר (5 תמונות), חלל אחד, ומשפט חם של אלעד (\"קל לדמיין סביבו את כל המשפחה, כמו בארוחת שישי\") שמתאים לשישי בבוקר. מריאנה בשבוע שעבר באותה משבצת: 858 סופי."
+  },
+  "weak": {
+    "title": "ענבל קרקו (22.11), שירן פורת (24.11), רילס בלה (23.11)",
+    "why": "181, 223 ו-254 (‎-51% עד ‎-65%). הפעם ה-Collab לא מסביר הכל: לענבל היה Collab ועדיין 181, ולעליא לא היה ו-660. מה שמשותף לשני החלשים: 18:00 בתחילת השבוע. ברילס של בלה - שימור נמוך (26%)."
+  },
+  "referencesSummary": "שלושה צלמים העלו, כולם נבדקו במטריקול. אלנה - בית ברמת השרון 39, רילס פנטהאוז 18. שי - חדר שינה בפנטהאוז עם סיפור על הלקוחות ועל הרעיון של המעצבת, 35. מירב - מועדון בקיבוץ 22, פרויקט חדש עם כלב 10. אבי קבלו - לא העלה באינסטגרם, ובממומן אין שינוי (אותן 9 מודעות). השבוע אין משהו חדש לקחת - רק אישוש: סיפור סביב החלל (שי) מקבל יותר.",
+  "references": [
+    {
+      "name": "שי אפשטיין",
+      "handle": "shai.epstein.photography",
+      "source": "metricool",
+      "followers": 13814,
+      "postsThisWeek": 1,
+      "highlight": "חדר שינה בפנטהאוז בתל אביב, עם סיפור על הלקוחות ועל הרעיון של המעצבת - 27 לייקים, 8 תגובות.",
+      "bestUrl": "https://www.instagram.com/p/DgJ_uC9jsJo/"
+    },
+    {
+      "name": "אבי קבלו",
+      "handle": "avi.kabalo.photography",
+      "source": "metricool",
+      "followers": 8545,
+      "postsThisWeek": 0,
+      "highlight": "לא העלה באינסטגרם. ממומן: אין שינוי - אותן 9 מודעות, אותו סדר, אותו טקסט וכפתור \"שליחת הודעה\".",
+      "bestUrl": ""
+    },
+    {
+      "name": "אורן עמוס",
+      "handle": "oren.amos.photography",
+      "source": "metricool",
+      "followers": 7526,
+      "postsThisWeek": 0,
+      "highlight": "לא העלה השבוע.",
+      "bestUrl": ""
+    },
+    {
+      "name": "מאור מויאל",
+      "handle": "moyalmaor",
+      "source": "metricool",
+      "followers": 7177,
+      "postsThisWeek": 0,
+      "highlight": "לא העלה השבוע.",
+      "bestUrl": ""
+    },
+    {
+      "name": "אלנה מרגולין",
+      "handle": "alenafoto",
+      "source": "metricool",
+      "followers": 6620,
+      "postsThisWeek": 2,
+      "highlight": "בית ברמת השרון + קרדיט (25.11) - 39; רילס פנטהאוז (23.11) - 18.",
+      "bestUrl": "https://www.instagram.com/p/DgKNzBLiNY7/"
+    },
+    {
+      "name": "מירב פלברג",
+      "handle": "merav.felberg.photographer",
+      "source": "metricool",
+      "followers": 6360,
+      "postsThisWeek": 2,
+      "highlight": "מועדון בקיבוץ ניר עם (22.11) - 22; פרויקט חדש \"best host ever 🐕\" - 10.",
+      "bestUrl": "https://www.instagram.com/p/DgDZ0W_EevG/"
+    },
+    {
+      "name": "אורית ארנון",
+      "handle": "orit.arnon.photographer",
+      "source": "metricool",
+      "followers": 4640,
+      "postsThisWeek": 0,
+      "highlight": "לא העלתה השבוע.",
+      "bestUrl": ""
+    },
+    {
+      "name": "קרין רוונה",
+      "handle": "karinravenna_photography",
+      "source": "metricool",
+      "followers": 3670,
+      "postsThisWeek": 0,
+      "highlight": "לא העלתה השבוע.",
+      "bestUrl": ""
+    },
+    {
+      "name": "Daniel Tzairi",
+      "handle": "danieltz_interior_photography",
+      "source": "metricool",
+      "followers": 3089,
+      "postsThisWeek": 0,
+      "highlight": "לא העלה השבוע.",
+      "bestUrl": ""
+    }
+  ],
+  "designers": [
+    {
+      "name": "ענבל קרקו",
+      "handle": "inbal_karako_interior_designer",
+      "post": "22.11 · פרויקט מלא",
+      "url": "https://www.instagram.com/p/DgDMva_D8R0/",
+      "collab": true,
+      "commented": false,
+      "storyShare": null,
+      "comments": 2,
+      "otherComments": 1,
+      "commentsVsAvg": -29,
+      "savesShares": 0,
+      "rating": "😶",
+      "note": "Collab אושר, אבל לא הגיבה. 181 - החלשה. הופעה שנייה (מרפסות 21.10)."
+    },
+    {
+      "name": "בלה חננייב",
+      "handle": "bella_hananaev_interiordesign",
+      "post": "23.11 · רילס וידאו",
+      "url": "https://www.instagram.com/reel/DgEojyABSwu/",
+      "collab": true,
+      "commented": true,
+      "storyShare": null,
+      "comments": 2,
+      "otherComments": 1,
+      "commentsVsAvg": -29,
+      "savesShares": 0,
+      "rating": "🙂",
+      "note": "Collab אושר, הגיבה, ועוד מעצבת (אורטל אביטבול). 254."
+    },
+    {
+      "name": "שירן פורת",
+      "handle": "shiran_porat_interiordesign",
+      "post": "24.11 · פרויקט מלא",
+      "url": "https://www.instagram.com/p/DgIWmHUlQ8H/",
+      "collab": false,
+      "commented": true,
+      "storyShare": null,
+      "comments": 2,
+      "otherComments": 1,
+      "commentsVsAvg": -29,
+      "savesShares": 0,
+      "rating": "🙂",
+      "note": "Collab לא אושר (מטריקול קבע בלי שגיאה - ההזמנה לא אושרה). הגיבה, וגם ענת וייסברג. 223."
+    },
+    {
+      "name": "עליא גפארי",
+      "handle": "alia.gafari",
+      "post": "26.11 · חדר טלוויזיה",
+      "url": "https://www.instagram.com/p/DgNts6yFYFd/",
+      "collab": false,
+      "commented": false,
+      "storyShare": null,
+      "comments": 0,
+      "otherComments": 0,
+      "commentsVsAvg": -100,
+      "savesShares": 4,
+      "rating": "❔",
+      "note": "Collab לא אושר ולא הגיבה - ובכל זאת 660 אחרי 2.4 ימים. צעיר."
+    },
+    {
+      "name": "לינוי כהן",
+      "handle": "linoycohen_design",
+      "post": "27.11 · פינת אוכל (שישי)",
+      "url": "https://www.instagram.com/p/DgPGVkhlWt-/",
+      "collab": true,
+      "commented": true,
+      "storyShare": null,
+      "comments": 6,
+      "otherComments": 5,
+      "commentsVsAvg": 114,
+      "savesShares": 5,
+      "rating": "🔥",
+      "note": "⭐ Collab אושר (בפעם הראשונה - פעמיים קודם בלי), הגיבה, ואחריה 5 מעצבות. 776 אחרי יומיים. 🔎 פוסט אחד."
+    },
+    {
+      "name": "רעות זילברברג",
+      "handle": "reut_zilberberg_interiordesign",
+      "post": "28.11 · רילס (מוצ\"ש)",
+      "url": "https://www.instagram.com/reel/DgS29mkCsKJ/",
+      "collab": true,
+      "commented": true,
+      "storyShare": null,
+      "comments": 1,
+      "otherComments": 0,
+      "commentsVsAvg": null,
+      "savesShares": 2,
+      "rating": "🙂",
+      "note": "Collab אושר והגיבה. 273 אחרי 9 שעות - צעיר."
+    }
+  ],
+  "facebook": {
+    "avgReach": 66,
+    "summary": "שבוע חמישי חלש בדף: 18-27 אנשים לפוסט, מול ממוצע 66 (גם הממוצע יורד - היה 81). אותו פער ענק מאינסטגרם (לינוי 776 מול 18). מטריקול לא מחזיר רילס בפייסבוק. אין מועמד לקידום בפייסבוק.",
+    "posts": [
+      {
+        "date": "2026-11-22",
+        "time": "18:06",
+        "format": "אלבום",
+        "title": "ענבל קרקו",
+        "url": "https://facebook.com/2159408711605560/posts/2213908016155629",
+        "reach": 22,
+        "reactions": 2,
+        "comments": 0,
+        "shares": 0,
+        "clicks": 5,
+        "vsAvg": -67,
+        "igReach": 181,
+        "young": false,
+        "note": ""
+      },
+      {
+        "date": "2026-11-23",
+        "time": "07:31",
+        "format": "רילס",
+        "title": "רילס בלה",
+        "url": "https://facebook.com/reel/1897207281718483",
+        "reach": null,
+        "reactions": null,
+        "comments": null,
+        "shares": null,
+        "clicks": null,
+        "vsAvg": null,
+        "igReach": 254,
+        "young": false,
+        "note": "מטריקול לא מחזיר רילס בפייסבוק."
+      },
+      {
+        "date": "2026-11-24",
+        "time": "18:06",
+        "format": "אלבום",
+        "title": "שירן פורת",
+        "url": "https://facebook.com/2159408711605560/posts/2216264049253359",
+        "reach": 23,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "clicks": 1,
+        "vsAvg": -65,
+        "igReach": 223,
+        "young": false,
+        "note": ""
+      },
+      {
+        "date": "2026-11-26",
+        "time": "20:09",
+        "format": "אלבום",
+        "title": "עליא - חדר טלוויזיה",
+        "url": "https://facebook.com/2159408711605560/posts/2218863508993413",
+        "reach": 27,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "clicks": 1,
+        "vsAvg": -59,
+        "igReach": 660,
+        "young": true,
+        "note": ""
+      },
+      {
+        "date": "2026-11-27",
+        "time": "09:02",
+        "format": "אלבום",
+        "title": "לינוי - פינת אוכל",
+        "url": "https://facebook.com/2159408711605560/posts/2219464622266635",
+        "reach": 18,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "clicks": 0,
+        "vsAvg": -73,
+        "igReach": 776,
+        "young": true,
+        "note": "באינסטגרם פי 43"
+      },
+      {
+        "date": "2026-11-28",
+        "time": "20:06",
+        "format": "רילס",
+        "title": "רילס רעות",
+        "url": "https://facebook.com/reel/1879542143220046",
+        "reach": null,
+        "reactions": null,
+        "comments": null,
+        "shares": null,
+        "clicks": null,
+        "vsAvg": null,
+        "igReach": 273,
+        "young": true,
+        "note": "מטריקול לא מחזיר רילס בפייסבוק."
+      }
+    ]
+  },
+  "facebookPersonal": {
+    "summary": "נבדק חלקית השבוע: בראש הפרופיל נראה רק הרילס של רעות (28.11) - 5 ריאקשנים ו-279 צפיות אחרי כ-9 שעות. שאר פוסטי השבוע לא נקראו. בשבוע הבא - בדיקה מלאה.",
+    "avgReactions": 10,
+    "avgComments": 3,
+    "posts": [
+      {
+        "date": "2026-11-28",
+        "time": "20:06",
+        "type": "רילס של אלעד",
+        "title": "רעות זילברברג - רילס",
+        "url": null,
+        "reactions": 5,
+        "comments": 0,
+        "shares": null,
+        "designersCommented": null,
+        "note": "279 צפיות"
+      }
+    ]
+  },
+  "extra": {
+    "title": "סיכום ניסיון השעות, שישי, מוצ\"ש והקהל",
+    "text": "עדכון מהשבוע הקודם (סופי): מיימונה 1,591 (25 שמירות, 49 שיתופים, 3 עוקבים) · מריאנה 858 (‎+89% מול 454 של אז) · חדרי שינה 223 · רילס קאמיי 198 · ליהי 181 · רילס שאגא 165. ממוצע השבוע ההוא עודכן ל-536 בגרף. ניסיון השעות הסתיים (קרוסלות, אחרי 7 ימים): 20:00 - מטבחים 879, ילדים 293, מיימונה 1,591 (3, ממוצע 921; ועליא 660 אחרי 2.4 ימים) · 12:30 - ליז 1,028, ליהי 181 (2, ממוצע 605) · 16:00 - רעות 529, סוניה 420, קרן 391, חגית 229, ליאור 203 (5, ממוצע 354) · 7:30 - וילונות 255, פינות עבודה 310 (2, ממוצע 283) · 18:00 - מסדרון 171, חדרי שינה 223, ענבל 181, שירן 223 (4, ממוצע 200). רק 16:00 ו-18:00 הגיעו ל-4 פוסטים. 18:00 החלשה גם כשיש Collab (ענבל) - הצעה 1. רילסי וידאו לפי שעה: 7:30 - קאמיי 198, בלה 254 · 20:00 - חן 389, יערה 359, שאגא 165. שישי 9:00: מריאנה 858 (סופי) - השישי הכי חזק, ולינוי 776 אחרי יומיים - הצעה 2. מוצ\"ש (7 שבתות סופיות): ממוצע 350, כמו הממוצע הכללי; רעות (רילס) - הפתיחה הכי חזקה של רילס במוצ\"ש. הקהל: 76% לא-עוקבים (2,535 מתוך 3,346, סכום יומי) - כמעט כולו מהפוסטים, המודעות הגיעו רק ל-214. השיא 27.11 (754, יום לינוי). עוקבים 2,662 (‎+8: נוספו 11, עזבו 3). סטוריז: 18, ממוצע 27 לסטורי, הכי נצפה 24.11 - 40."
+  },
+  "audience": {
+    "nonFollowerPct": 76,
+    "followerReach": 811,
+    "nonFollowerReach": 2535,
+    "peakDay": "2026-11-27 (754 לא-עוקבים - יום הפוסט של לינוי, יום אחרי עליא; מודעות באותו יום 0)",
+    "stories": {
+      "count": 18,
+      "avgReach": 27,
+      "top": "24.11 בערב - 40 (יום הפוסט של שירן)"
+    },
+    "cities": null,
+    "byFormat": {
+      "AD": {
+        "views": 423,
+        "reach": 214
+      },
+      "REEL": {
+        "views": 1050,
+        "reach": 679
+      },
+      "CAROUSEL_CONTAINER": {
+        "views": 6244,
+        "reach": 2596
+      },
+      "POST": {
+        "views": 58,
+        "reach": 12
+      },
+      "STORY": {
+        "views": 804,
+        "reach": 217
+      }
+    }
+  },
+  "promote": {
+    "summary": "הקידום התומך של השבוע: פינת האוכל של לינוי (27.11, 5 תמונות) - הפוסט עצמו, בפיד של אינסטגרם. האסטרטג ממליץ על שני הקידומים, 10₪ כל אחד, ראשון-שישי: חשיפה לקהל החם (הקבוצה החמה בקמפיין כבויה מ-23.11, אז הקהל החם לא רואה שום מודעה של אלעד) ומעורבות לקהל דומה, בלי הקהל החם. הקידום של מיימונה מהשבוע שעבר לא נוצר (אלעד לא הוריד תמונה) - אין מה לכבות. ממתין לעדי. בפייסבוק אין מועמד.",
+    "candidates": [
+      {
+        "title": "קידום תומך · לינוי כהן - פינת אוכל (אינסטגרם · 5 תמונות)",
+        "url": "https://www.instagram.com/p/DgPGVkhlWt-/",
+        "date": "2026-11-27",
+        "why": "776 אחרי יומיים (‎+49%), 6 תגובות (5 של מעצבות), 4 שיתופים, Collab, לינוי הגיבה.",
+        "decision": "✅ האסטרטג: הפוסט כמו שהוא, פיד אינסטגרם, חשיפה לקהל החם 10₪ + מעורבות לקהל דומה 10₪ (הקהל החם מוחרג), ראשון-שישי. סיכון: הטקסט המשפחתי עלול למשוך בעלי בתים במעורבות. ממתין לעדי."
+      },
+      {
+        "title": "עליא גפארי - חדר טלוויזיה (אינסטגרם · 5 תמונות)",
+        "url": "https://www.instagram.com/p/DgNts6yFYFd/",
+        "date": "2026-11-26",
+        "why": "660 (‎+27%), 3 שמירות, בלי Collab ובלי תגובות.",
+        "decision": "↪️ חלופה בלבד, אם Meta לא מקבלת את לינוי."
+      },
+      {
+        "title": "ענבל · רילס בלה · שירן · רילס רעות",
+        "url": "",
+        "date": "2026-11-22",
+        "why": "181 · 254 · 223 · 273 (צעיר, 9 שעות).",
+        "decision": "❌ חלשים; רעות צעירה מדי למדידה."
+      },
+      {
+        "title": "פייסבוק",
+        "url": "",
+        "date": "2026-11-29",
+        "why": "כל הפוסטים 18-27 מול ממוצע הדף 66.",
+        "decision": "❌ אין מועמד."
+      }
+    ]
+  },
+  "suggestions": [
+    {
+      "id": "2026-11-29-1",
+      "text": "סוף ניסיון השעות: להפסיק לפרסם ב-18:00. בקרוסלות, אחרי 7 ימים: 18:00 - 4 פוסטים, ממוצע 200 (מסדרון 171, חדרי שינה 223, ענבל 181, שירן 223) - הכי חלשה, גם עם Collab (ענבל). 20:00 - 3 פוסטים, ממוצע 921 (מטבחים 879, ילדים 293, מיימונה 1,591), ועליא 660 אחרי 2.4 ימים. 16:00 - 5 פוסטים, ממוצע 354. לשבועיים (30.11-13.12): ראשון-חמישי רק 20:00 ו-16:00 לסירוגין (הפרויקט החזק של השבוע ב-20:00), שישי 9:00 ומוצ\"ש 20:00 כמו היום. בודקים: ממוצע הקרוסלות מעל 400 אחרי 7 ימים. את השעות קובעת עדי.",
+      "owner": "מתכננת התוכן"
+    },
+    {
+      "id": "2026-11-29-2",
+      "text": "שישי 9:00 - לפרויקט קצר וחם של מעצבת אחת. שלושת השישי האחרונים: מור 172, מריאנה 858 (סופי, ‎+65%), לינוי 776 אחרי יומיים. שני האחרונים - קרוסלה של 5 תמונות, חלל אחד, Collab מאושר, ומשפט ביתי (\"כמו בארוחת שישי\"). בארבעת השישי הבאים (4.12-25.12): קרוסלה קצרה (5-6) של חלל משפחתי (מטבח / פינת אוכל / סלון) ממעצבת שכבר אישרה Collab בעבר. בודקים: 3 מתוך 4 מעל 500 אחרי 7 ימים.",
+      "owner": "מתכננת התוכן + בוחרת התמונות"
+    }
+  ],
+  "history": [
+    {
+      "weekStart": "2026-09-06",
+      "posts": 3,
+      "avgReach": 190,
+      "avgSavesShares": 0.33,
+      "avgComments": 2,
+      "followers": null
+    },
+    {
+      "weekStart": "2026-09-13",
+      "posts": 7,
+      "avgReach": 229,
+      "avgSavesShares": 0.29,
+      "avgComments": 0.57,
+      "followers": null
+    },
+    {
+      "weekStart": "2026-09-20",
+      "posts": 7,
+      "avgReach": 159,
+      "avgSavesShares": 0.14,
+      "avgComments": 1,
+      "followers": null
+    },
+    {
+      "weekStart": "2026-09-27",
+      "posts": 1,
+      "avgReach": 181,
+      "avgSavesShares": 0,
+      "avgComments": 2,
+      "followers": null
+    },
+    {
+      "weekStart": "2026-10-04",
+      "posts": 3,
+      "avgReach": 218,
+      "avgSavesShares": 0.33,
+      "avgComments": 3,
+      "followers": 2793
+    },
+    {
+      "weekStart": "2026-10-11",
+      "posts": 5,
+      "avgReach": 555,
+      "avgSavesShares": 3.8,
+      "avgComments": 6.2,
+      "followers": 2799
+    },
+    {
+      "weekStart": "2026-10-18",
+      "posts": 7,
+      "avgReach": 305,
+      "avgSavesShares": 1.14,
+      "avgComments": 3.86,
+      "followers": 2804
+    },
+    {
+      "weekStart": "2026-10-25",
+      "posts": 6,
+      "avgReach": 575,
+      "avgSavesShares": 2.83,
+      "avgComments": 3.83,
+      "followers": 2623
+    },
+    {
+      "weekStart": "2026-11-01",
+      "posts": 6,
+      "avgReach": 426,
+      "avgSavesShares": 1.5,
+      "avgComments": 2.67,
+      "followers": 2630
+    },
+    {
+      "weekStart": "2026-11-08",
+      "posts": 6,
+      "avgReach": 398,
+      "avgSavesShares": 2,
+      "avgComments": 2.5,
+      "followers": 2644
+    },
+    {
+      "weekStart": "2026-11-15",
+      "posts": 6,
+      "avgReach": 536,
+      "avgSavesShares": 13.67,
+      "avgComments": 2.5,
+      "followers": 2654
+    },
+    {
+      "weekStart": "2026-11-22",
+      "posts": 6,
+      "avgReach": 395,
+      "avgSavesShares": 1.83,
+      "avgComments": 2.17,
+      "followers": 2662
+    }
+  ]
+}
