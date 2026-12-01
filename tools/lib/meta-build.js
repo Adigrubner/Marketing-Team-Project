@@ -186,6 +186,70 @@ export function judgeExistingAdSet(meta, plan, { accountId }) {
   return { problems, lines };
 }
 
+// החלפת התמונות במודעה מושהית שעוד לא רצה (מ-30.11.2026, לבקשת עדי: "לשדרג את הכלי למה שצריך").
+//   בתוכנית add_to_adset, במודעה: "replaces_ad_id": "<מזהה המודעה הקיימת>" - במקום ליצור מודעה חדשה,
+//   נוצר קריאייטיב חדש (התמונות והטקסט שבתוכנית), והמודעה הקיימת עוברת אליו. השם, הקבוצה והסטטוס שלה לא משתנים.
+// 🛑 רק מודעה מושהית (PAUSED) שעוד לא קיבלה אף חשיפה, בקבוצה שבתוכנית. מודעה שכבר רצה - מוסיפים מודעה חדשה במקום,
+//   כי החלפה באמצע מאפסת את הלמידה ומעלימה את הלייקים והתגובות. הבדיקה מול Meta (קריאה בלבד) - לפני ההחלפה, וגם אחריה.
+export const isReplaceAd = (ad) => Boolean(ad && ad.replaces_ad_id !== undefined);
+export const hasReplaceAds = (plan) => Array.isArray(plan?.ads) && plan.ads.some(isReplaceAd);
+
+function validateReplaceAds(plan) {
+  if (!hasReplaceAds(plan)) return [];
+  const errors = [];
+  if (!isAddToAdSetPlan(plan)) {
+    errors.push('replaces_ad_id (החלפת תמונות במודעה קיימת) נתמך רק בתוכנית add_to_adset - כדי שהקבוצה של המודעה תיבדק מול Meta');
+  }
+  const seen = new Set();
+  plan.ads.forEach((ad, i) => {
+    if (!isReplaceAd(ad)) return;
+    const label = `מודעה ${i + 1}${ad?.name ? ` (${ad.name})` : ''}`;
+    if (!isIdString(ad.replaces_ad_id)) errors.push(`${label}: replaces_ad_id - מזהה המודעה הקיימת, כמחרוזת של ספרות (ב-upload-log.json)`);
+    else if (seen.has(ad.replaces_ad_id)) errors.push(`${label}: אותה מודעה קיימת (${ad.replaces_ad_id}) מופיעה פעמיים בתוכנית`);
+    seen.add(ad.replaces_ad_id);
+  });
+  return errors;
+}
+
+// 🛑 המודעה הקיימת, כפי ש-Meta מחזירה אותה (קריאה בלבד), מול התוכנית.
+// meta: { name, account_id, adset_id, campaign_id, status, effective_status, creative: { id } }
+// insights: { impressions, spend } לכל ימי המודעה (או {} אם אין נתונים - כלומר לא רצה)
+export function judgeReplaceAd(meta, insights, plan, { accountId }) {
+  const problems = [];
+  const t = plan.add_to_adset || {};
+  const acct = String(meta?.account_id ?? '').replace(/^act_/, '');
+  if (acct !== String(accountId ?? '').replace(/^act_/, '')) problems.push('המודעה לא נמצאת בחשבון המודעות של הלקוח');
+  if (String(meta?.adset_id) !== String(t.adset_id)) problems.push(`המודעה בקבוצה אחרת (${meta?.adset_id}), לא בזו שבתוכנית (${t.adset_id})`);
+  if (String(meta?.campaign_id) !== String(t.campaign_id)) problems.push(`המודעה בקמפיין אחר (${meta?.campaign_id}), לא בזה שבתוכנית (${t.campaign_id})`);
+  if (['DELETED', 'ARCHIVED'].includes(meta?.effective_status)) problems.push(`המודעה ${meta.effective_status === 'DELETED' ? 'נמחקה' : 'בארכיון'}`);
+  else if (meta?.status !== 'PAUSED') {
+    problems.push(`המודעה לא מושהית (${meta?.status || '?'}). מחליפים תמונות רק במודעה מושהית - קודם מכבים אותה ידנית ב-Ads Manager`);
+  }
+  const impressions = Number(insights?.impressions) || 0;
+  const spend = Number(insights?.spend) || 0;
+  if (impressions > 0 || spend > 0) {
+    problems.push(
+      `המודעה כבר רצה (${impressions} חשיפות, ${spend}₪). החלפת תמונות במודעה שרצה מאפסת את הלמידה ומעלימה את הלייקים והתגובות - ` +
+      'במקום זה מוסיפים מודעה חדשה (בלי replaces_ad_id)'
+    );
+  }
+  const lines = [`"${meta?.name}" · ${meta?.status} · ${impressions} חשיפות · הקריאייטיב היום: ${meta?.creative?.id || '?'}`];
+  return { problems, lines };
+}
+
+// הבקשה שמחליפה את הקריאייטיב של מודעה קיימת. רק השדה creative - בלי סטטוס, בלי שם ובלי קבוצה.
+export function buildAdCreativeSwap(creativeId) {
+  return { creative: { creative_id: creativeId } };
+}
+
+// 🛑 הבדיקה האחרונה לפני שליחה: בהחלפה נשלח רק creative עם מזהה. כל שדה אחר (סטטוס, קבוצה, תקציב) - עוצרים.
+export function assertCreativeOnlySwap(body, what) {
+  const keys = Object.keys(body || {});
+  if (keys.length !== 1 || keys[0] !== 'creative' || !body.creative?.creative_id || Object.keys(body.creative).length !== 1) {
+    throw new Error(`בלם חירום: ${what} - בהחלפת תמונות מותר לשלוח רק את הקריאייטיב החדש. עוצרים בלי לשלוח.`);
+  }
+}
+
 // קידום פוסט שכבר עלה (existing_post במודעה): הפוסט רץ כמו שהוא - אותו טקסט, אותן תמונות,
 // והלייקים והתגובות נשארים עליו. אין כאן תמונות להעלות ואין טקסט לכתוב.
 //   { "name": "...", "existing_post": { "platform": "facebook", "id": "<PAGE_ID>_<POST_ID>", "url": "..." } }
@@ -409,6 +473,7 @@ export function validatePlan(plan, { safety, fileExists, today = new Date() }) {
   need(isNonEmptyString(plan.name), 'חסר name (שם הקמפיין)');
 
   if (isAddToCampaignPlan(plan)) errors.push(...validateAddToCampaign(plan));
+  errors.push(...validateReplaceAds(plan));
 
   if (isAddToAdSetPlan(plan)) {
     // בלי תקציב ובלי קהל - הקבוצה הקיימת לא משתנה
@@ -1224,7 +1289,10 @@ export function buildAll(plan, { env, safety, ids }) {
         name: ad.name,
         images: adImagesOf(ad),
         creative: creativeOf(plan, ad, { ids, env }),
-        ad: buildAd(plan, ad, { adSetId, creativeId: ids.creativeIdOf(ad.name) }),
+        // החלפת תמונות במודעה קיימת: לא נוצרת מודעה - רק הקריאייטיב שלה מתחלף
+        ...(isReplaceAd(ad)
+          ? { replaces_ad_id: ad.replaces_ad_id, swap: buildAdCreativeSwap(ids.creativeIdOf(ad.name)) }
+          : { ad: buildAd(plan, ad, { adSetId, creativeId: ids.creativeIdOf(ad.name) }) }),
       })),
     };
   }

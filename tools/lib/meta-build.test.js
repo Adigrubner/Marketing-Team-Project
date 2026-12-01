@@ -984,3 +984,66 @@ test('הקמפיין הקיים מול Meta: תקין עובר; חשבון אח�
   assert.equal(judgeExistingCampaign(campMeta({ effective_status: 'DELETED' }), p, { accountId: '999' }).problems.length, 1);
   assert.equal(judgeExistingCampaign(campMeta({ daily_budget: '5000' }), p, { accountId: '999' }).problems.length, 1);
 });
+
+// --- החלפת תמונות במודעה מושהית שעוד לא רצה (replaces_ad_id) - 30.11.2026 ---
+import { isReplaceAd, hasReplaceAds, judgeReplaceAd, buildAdCreativeSwap, assertCreativeOnlySwap } from './meta-build.js';
+
+const replacePlan = () => {
+  const p = addPlan();
+  p.ads[0].replaces_ad_id = '120255467624920745';
+  return p;
+};
+const adMeta = (over = {}) => ({
+  name: 'המודעה', account_id: '999', adset_id: '120254957889790745', campaign_id: '120254957888520745',
+  status: 'PAUSED', effective_status: 'PAUSED', creative: { id: '111' }, ...over,
+});
+
+test('החלפת תמונות: תוכנית תקינה עוברת, ובבקשות - החלפת קריאייטיב בלבד במקום מודעה חדשה', () => {
+  const p = replacePlan();
+  assert.deepEqual(v(p), []);
+  assert.ok(hasReplaceAds(p));
+  assert.ok(isReplaceAd(p.ads[0]));
+  assert.ok(!isReplaceAd(p.ads[1]));
+  const all = buildAll(p, { env, safety, ids: fakeIds });
+  const [r, n] = all.ads;
+  assert.equal(r.ad, undefined, 'לא נבנית מודעה חדשה למודעה שמוחלפת');
+  assert.equal(r.replaces_ad_id, '120255467624920745');
+  assert.deepEqual(Object.keys(r.swap), ['creative']);
+  assert.ok(r.creative, 'נבנה קריאייטיב חדש');
+  assert.equal(n.ad.status, 'PAUSED', 'מודעה רגילה באותה תוכנית - עדיין נוצרת PAUSED');
+});
+
+test('החלפת תמונות: רק ב-add_to_adset, מזהה כמחרוזת ספרות, ולא אותה מודעה פעמיים', () => {
+  const a = campPlan(); a.ads[0].replaces_ad_id = '1';
+  assert.ok(v(a).some((e) => e.includes('replaces_ad_id')));
+  const b = replacePlan(); b.ads[0].replaces_ad_id = 120255467624920745;
+  assert.ok(v(b).some((e) => e.includes('replaces_ad_id')));
+  const c = replacePlan(); c.ads[1].replaces_ad_id = c.ads[0].replaces_ad_id;
+  assert.ok(v(c).some((e) => e.includes('פעמיים')));
+});
+
+test('המודעה שמחליפים מול Meta: מושהית, בקבוצה שבתוכנית ובלי חשיפות - עוברת', () => {
+  assert.deepEqual(judgeReplaceAd(adMeta(), {}, replacePlan(), { accountId: '999' }).problems, []);
+  assert.deepEqual(judgeReplaceAd(adMeta(), { impressions: '0', spend: '0' }, replacePlan(), { accountId: 'act_999' }).problems, []);
+});
+
+test('המודעה שמחליפים מול Meta: דולקת, כבר רצה, קבוצה/קמפיין/חשבון אחר, או נמחקה - נחסם', () => {
+  const p = replacePlan();
+  const j = (m, ins = {}) => judgeReplaceAd(m, ins, p, { accountId: '999' }).problems.length;
+  assert.equal(j(adMeta({ status: 'ACTIVE', effective_status: 'ACTIVE' })), 1);
+  assert.equal(j(adMeta(), { impressions: '12', spend: '0.5' }), 1);
+  assert.equal(j(adMeta(), { impressions: '0', spend: '3' }), 1);
+  assert.equal(j(adMeta({ adset_id: '1' })), 1);
+  assert.equal(j(adMeta({ campaign_id: '1' })), 1);
+  assert.equal(j(adMeta({ account_id: '1' })), 1);
+  assert.equal(j(adMeta({ effective_status: 'DELETED' })), 1);
+});
+
+test('החלפת תמונות: הבלם האחרון מאפשר לשלוח רק את הקריאייטיב - בלי סטטוס, קבוצה או שדה אחר', () => {
+  assert.doesNotThrow(() => assertCreativeOnlySwap(buildAdCreativeSwap('222'), 'x'));
+  assert.throws(() => assertCreativeOnlySwap({ creative: { creative_id: '222' }, status: 'ACTIVE' }, 'x'));
+  assert.throws(() => assertCreativeOnlySwap({ creative: { creative_id: '222' }, adset_id: '1' }, 'x'));
+  assert.throws(() => assertCreativeOnlySwap({ creative: {} }, 'x'));
+  assert.throws(() => assertCreativeOnlySwap({ creative: { creative_id: '2', name: 'y' } }, 'x'));
+  assert.throws(() => assertCreativeOnlySwap(buildAdCreativeSwap(null), 'x'));
+});

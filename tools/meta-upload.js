@@ -34,6 +34,11 @@
 //   לפני יצירה הכלי בודק מול Meta (קריאה בלבד): הקבוצה קיימת, בחשבון הזה, בקמפיין שבתוכנית, של וואטסאפ, ועם אותם מיקומים.
 //   התוכנית יושבת בתיקייה משלה (עם upload-log.json משלה), למשל תת-תיקייה בתוך תיקיית הקמפיין.
 //   דוגמה: clients/_template/campaigns/plan.add-to-adset.example.json
+// החלפת תמונות במודעה מושהית שעוד לא רצה (מ-30.11.2026): בתוכנית add_to_adset, במודעה "replaces_ad_id": "<מזהה המודעה>".
+//   נוצר קריאייטיב חדש, והמודעה הקיימת עוברת אליו - לא נוצרת מודעה חדשה, והשם, הקבוצה והסטטוס (PAUSED) לא משתנים.
+//   לפני ההחלפה הכלי בודק מול Meta (קריאה בלבד): המודעה בחשבון ובקבוצה שבתוכנית, מושהית, ועם 0 חשיפות. אחרי ההחלפה -
+//   קורא אותה שוב ומוודא שהיא עדיין מושהית ועם הקריאייטיב החדש. מודעה שכבר רצה - לא מחליפים (מוסיפים מודעה חדשה).
+//   דוגמה: clients/_template/campaigns/plan.replace-images.example.json
 
 // שימוש:
 //   node tools/meta-upload.js clients/<לקוח>/campaigns/<קמפיין>            ← dry-run: מה ייווצר (בלי אינטרנט)
@@ -55,6 +60,7 @@ import {
   customAudienceRefsOf, judgeCustomAudience, sizeRangeText, detailedItemsOf, cardDescriptionsOf,
   isExistingPostAd, EXISTING_POST_PLATFORMS, judgeAccountBudget, hasPlacementImages, placementImagesOf,
   promoteGoalOf, isPromoteGoalPlan, frequencyCapOf, isAddToAdSetPlan, judgeExistingAdSet, isAddToCampaignPlan, judgeExistingCampaign,
+  isReplaceAd, hasReplaceAds, judgeReplaceAd, assertCreativeOnlySwap,
 } from './lib/meta-build.js';
 
 const args = process.argv.slice(2);
@@ -113,6 +119,9 @@ if (addMode) {
   info(`הקמפיין הקיים: ${plan.add_to_adset.campaign_id}`);
   info(`הקבוצה הקיימת: ${plan.add_to_adset.adset_id}`);
   info(`תקציב וקהל:    של הקבוצה הקיימת, בלי שום שינוי (ב---check וב---confirm נבדקים מול Meta)`);
+  if (hasReplaceAds(plan)) {
+    info(`החלפת תמונות:  ${plan.ads.filter(isReplaceAd).length} מודעות קיימות מקבלות תמונות חדשות - רק אם הן מושהות ועוד לא רצו (נבדק מול Meta)`);
+  }
 } else if (hasAdSets(plan)) {
   info(`תקציב יומי:    ${totalDailyBudgetIls(plan)}₪ בסך הכל (תקרה: ${safety.maxDailyBudgetIls}₪ - לכל קבוצה וגם לסכום) ✅`);
   info(`קבוצות מודעות: ${plan.ad_sets.length}`);
@@ -166,9 +175,10 @@ if (isMultiAdPlan(plan)) {
       info(`     הפוסט: ${p.url || p.id}`);
       return;
     }
+    if (isReplaceAd(ad)) info(`  ${i + 1}. ${ad.name} · 🔁 מחליף את התמונות במודעה הקיימת ${ad.replaces_ad_id} - לא נוצרת מודעה חדשה, והיא נשארת מושהית`);
     if (hasPlacementImages(ad)) {
       // תמונה לכל מיקום: איזו תמונה הולכת לאיזה מיקום
-      info(`  ${i + 1}. ${ad.name} · תמונה לכל מיקום:`);
+      if (!isReplaceAd(ad)) info(`  ${i + 1}. ${ad.name} · תמונה לכל מיקום:`);
       placementImagesOf(plan, ad).forEach((x) => info(`     ${x.title} (${x.where}): ${x.file}`));
     } else {
       info(`  ${i + 1}. ${ad.name} · ${ad.images.length === 1 ? 'תמונה אחת' : `קרוסלה של ${ad.images.length}`}: ${ad.images.map((p) => basename(p)).join(', ')}`);
@@ -242,13 +252,19 @@ try {
     die(`בדיקת הקבוצה הקיימת מול Meta מצאה ${adSetFailures} בעיות - עוצרים לפני שנוצר משהו. מריצים --check לפרטים.`);
   }
 
+  // 🛑 בלם: החלפת תמונות - כל מודעה קיימת: בחשבון ובקבוצה שבתוכנית, מושהית, ועוד לא רצה (קריאה בלבד)
+  const replaceFailures = addMode && hasReplaceAds(plan) ? await runReplaceAdsCheck() : 0;
+  if (confirm && replaceFailures) {
+    die(`בדיקת המודעות שמחליפים בהן תמונות מצאה ${replaceFailures} בעיות - עוצרים לפני שנוצר או משתנה משהו. מריצים --check לפרטים.`);
+  }
+
   // 🛑 בלם: קבוצה חדשה בקמפיין קיים - הקמפיין קיים, בחשבון הזה, עם המטרה הנכונה ובלי תקציב ברמת הקמפיין (קריאה בלבד)
   const campaignFailures = campaignMode ? await runExistingCampaignCheck() : 0;
   if (confirm && campaignFailures) {
     die(`בדיקת הקמפיין הקיים מול Meta מצאה ${campaignFailures} בעיות - עוצרים לפני שנוצר משהו. מריצים --check לפרטים.`);
   }
 
-  let audienceFailures = adSetFailures + campaignFailures;
+  let audienceFailures = adSetFailures + campaignFailures + replaceFailures;
   // בהוספה לקבוצה קיימת אין קהל חדש לבדוק - הקהל של הקבוצה לא משתנה
   if (!addMode && (check || needsAudiencePreflight(plan, safety))) {
     audienceFailures += await runAudienceCheck(preview);
@@ -352,6 +368,31 @@ async function runExistingAdSetCheck() {
     bad(`לא הצלחתי לקרוא את הקבוצה ${plan.add_to_adset.adset_id}: ${e.message}`);
     return 1;
   }
+}
+
+// --- המודעות שמחליפים בהן תמונות - קריאה בלבד ---
+async function readReplaceAd(adId) {
+  const m = await graphGet(adId, { fields: 'name,account_id,adset_id,campaign_id,status,effective_status,creative{id}' });
+  const ins = await graphGet(`${adId}/insights`, { fields: 'impressions,spend', date_preset: 'maximum' });
+  return { m, insights: ins.data?.[0] || {} };
+}
+// מחזיר את מספר הבעיות החוסמות.
+async function runReplaceAdsCheck() {
+  title('המודעות שמחליפים בהן תמונות - בדיקה מול Meta (קריאה בלבד)');
+  let failed = 0;
+  for (const ad of plan.ads.filter(isReplaceAd)) {
+    try {
+      const { m, insights } = await readReplaceAd(ad.replaces_ad_id);
+      const j = judgeReplaceAd(m, insights, plan, { accountId: process.env.META_AD_ACCOUNT_ID });
+      j.lines.forEach((l) => info(`  ${ad.replaces_ad_id}: ${l}`));
+      if (j.problems.length) { failed++; j.problems.forEach((p) => bad(`"${ad.name}" (${ad.replaces_ad_id}) - ${p}`)); }
+      else ok(`"${ad.name}" (${ad.replaces_ad_id}) - בקבוצה שבתוכנית, מושהית, ועוד לא רצה - אפשר להחליף`);
+    } catch (e) {
+      failed++;
+      bad(`לא הצלחתי לקרוא את המודעה ${ad.replaces_ad_id}: ${e.message}`);
+    }
+  }
+  return failed;
 }
 
 // --- פוסטים קיימים שמקדמים - קריאה בלבד ---
@@ -502,7 +543,12 @@ async function runCheck(hashOf, audienceFailures = 0) {
     } catch (e) { failed++; bad(`קריאייטיב "${a.name}" - ${e.message}`); }
   }
 
-  if (addMode || campaignMode) {
+  if (hasReplaceAds(plan)) {
+    warn('ההחלפה עצמה לא נבדקה: Meta צריכה קריאייטיב קיים כדי לבדוק אותה. המודעות שמחליפים נבדקו למעלה (מושהות, ועוד לא רצו), ונבדקות שוב לפני ההחלפה ואחריה.');
+  }
+  if (addMode && plan.ads.every(isReplaceAd)) {
+    // כל המודעות בתוכנית מוחלפות - אין מודעות חדשות לבדוק
+  } else if (addMode || campaignMode) {
     warn('המודעות עצמן לא נבדקו: Meta צריכה קריאייטיב קיים כדי לבדוק אותן. הן ייבדקו ביצירה עצמה (הקבוצה כבר נבדקה למעלה).');
   } else warn(
     'האד-סט והמודעות לא נבדקו: Meta צריכה קמפיין קיים כדי לבדוק אותם. הם ייבדקו ביצירה עצמה.' +
@@ -534,9 +580,29 @@ async function runCreate(hashOf) {
     const creativeIds = {};
     ids.creativeIdOf = (name) => creativeIds[name];
     for (const a of buildAll(plan, { env: process.env, safety, ids }).ads) {
+      // החלפת תמונות: בודקים שוב, ממש לפני, שהמודעה עדיין מושהית ועוד לא רצה - לפני שנוצר אפילו הקריאייטיב
+      if (a.replaces_ad_id) {
+        const before = await readReplaceAd(a.replaces_ad_id);
+        const jb = judgeReplaceAd(before.m, before.insights, plan, { accountId: process.env.META_AD_ACCOUNT_ID });
+        if (jb.problems.length) throw new Error(`בלם חירום: "${a.name}" (${a.replaces_ad_id}) - ${jb.problems.join(' · ')}`);
+      }
       const creative = await graphPost(adAccountPath('adcreatives'), a.creative);
       record('creative', a.name, creative.id);
       creativeIds[a.name] = creative.id;
+
+      if (a.replaces_ad_id) {
+        const swap = buildAll(plan, { env: process.env, safety, ids }).ads.find((x) => x.name === a.name).swap;
+        assertCreativeOnlySwap(swap, `המודעה "${a.name}"`);
+        if (swap.creative.creative_id !== creative.id) throw new Error(`בלם חירום: הקריאייטיב בהחלפה של "${a.name}" לא זה שנוצר עכשיו - עוצרים בלי לשלוח.`);
+        await graphPost(a.replaces_ad_id, swap);
+        // אחרי ההחלפה: קוראים שוב - עדיין מושהית, ועם הקריאייטיב החדש
+        const after = await graphGet(a.replaces_ad_id, { fields: 'status,creative{id}' });
+        record('ad-images-replaced', a.name, a.replaces_ad_id);
+        if (after.status !== 'PAUSED') throw new Error(`אחרי ההחלפה המודעה "${a.name}" (${a.replaces_ad_id}) במצב ${after.status} - לבדוק מיד ב-Ads Manager.`);
+        if (String(after.creative?.id) !== String(creative.id)) warn(`"${a.name}" - Meta עוד מראה את הקריאייטיב הקודם (${after.creative?.id}). לבדוק ב-Ads Manager בעוד כמה דקות.`);
+        ok(`תמונות הוחלפו: ${a.name} (${a.replaces_ad_id}) - מושהית, עם הקריאייטיב החדש ${creative.id}`);
+        continue;
+      }
 
       const adBody = buildAll(plan, { env: process.env, safety, ids }).ads.find((x) => x.name === a.name).ad;
       assertPaused(adBody, `המודעה "${a.name}"`);
@@ -547,8 +613,10 @@ async function runCreate(hashOf) {
       record('ad', a.name, ad.id);
       ok(`מודעה נוצרה: ${a.name} (${ad.id})`);
     }
-    title('המודעות נוספו לקבוצה - ומושהות');
-    console.log('המודעות החדשות נוצרו במצב PAUSED. הקבוצה, התקציב והקהל לא השתנו.');
+    title(hasReplaceAds(plan) ? 'הסתיים - הכל מושהה' : 'המודעות נוספו לקבוצה - ומושהות');
+    console.log(hasReplaceAds(plan)
+      ? 'מודעות חדשות (אם היו) נוצרו במצב PAUSED, ובמודעות שהוחלפו השתנו רק התמונות - הן נשארו מושהות. הקבוצה, התקציב והקהל לא השתנו.'
+      : 'המודעות החדשות נוצרו במצב PAUSED. הקבוצה, התקציב והקהל לא השתנו.');
     console.log('המזהים נשמרו ב-upload-log.json בתיקייה הזו.');
     console.log('➡️  הצעד הבא: ב-Ads Manager לעבור על התצוגה המקדימה של כל מיקום, ולהדליק ידנית כשמרוצים.');
     return;
