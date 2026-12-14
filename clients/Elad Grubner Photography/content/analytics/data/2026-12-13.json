@@ -1,0 +1,545 @@
+{
+  "client": "Elad Grubner Photography",
+  "reportDate": "2026-12-13",
+  "weekStart": "2026-12-06",
+  "weekEnd": "2026-12-12",
+  "generatedAt": "13.12.2026 ~12:00",
+  "pageUrl": "https://claude.ai/artifact/V3MyYrJgfbnyQasLkCHKq7",
+  "headline": "שבוע שני חלש ברצף, והפעם גם קצר: רק 4 פוסטים, ממוצע 160 חשיפות מול 485 (‎-67%). ב-8-9.12 לא עלה כלום, כי שני הפוסטים חיכו לאישור ולא תוזמנו. החלש: הסלון של לינוי (91), שעלה בלי Collab. הנקודות הטובות: אצל ענת וייסברג הגיבו שתי מעצבות אחרות (4 תגובות), והרילס של שרה איבגי נפתח כמעט פי 2 מהרילס של חגית באותן שעות ראשונות.",
+  "account": {
+    "followers": 2671,
+    "followersChange": 0
+  },
+  "baseline": {
+    "avgReach": 485,
+    "periodLabel": "30 הימים שלפני 6.12 (25 פוסטים ורילס) · קרוסלות בלבד 550 · רילסים 317"
+  },
+  "week": {
+    "posts": 4,
+    "postsNote": "4 פוסטים: 2 קרוסלות ו-2 רילסי וידאו. ראשון 7.12 - יום חופש. ג׳ 8.12 (אירית) וד׳ 9.12 (ענת) לא תוזמנו ולא עלו - הטקסטים חיכו לאישור; ענת עלתה ב-10.12. ענת, לינוי ושרה עוד צעירים",
+    "avgReach": 160,
+    "avgReachVsBaseline": -67,
+    "savesShares": 1
+  },
+  "posts": [
+    {
+      "date": "2026-12-06",
+      "time": "20:05",
+      "format": "🎬 רילס - וידאו של אלעד (60 שנ׳, המוזיקה שלו)",
+      "title": "לירון חפץ - הסלון והמטבח (רילס)",
+      "url": "https://www.instagram.com/reel/DgndO78Bb5P/",
+      "reach": 222,
+      "likes": 9,
+      "comments": 2,
+      "saves": 0,
+      "shares": 0,
+      "follows": null,
+      "vsAvg": -54,
+      "young": false,
+      "note": "315 צפיות, 24.7% מעל 3 שניות (השימור הכי נמוך מבין הרילסים האחרונים), 4.8 שנ׳ צפייה. מול ממוצע הרילסים (317) - ‎-30%. בלי Collab (לירון לא אישרה, התיוג בטקסט). הרילס הכי ארוך (60 שנ׳). לא נראה בפייסבוק האישי."
+    },
+    {
+      "date": "2026-12-10",
+      "time": "20:10",
+      "format": "קרוסלה קצרה (6 אורך)",
+      "title": "ענת וייסברג - המטבח ופינת האוכל, פרדסיה",
+      "url": "https://www.instagram.com/p/Dgxw_ZhFT8P/",
+      "reach": 157,
+      "likes": 18,
+      "comments": 4,
+      "saves": 1,
+      "shares": null,
+      "follows": 0,
+      "vsAvg": -68,
+      "young": true,
+      "note": "בן 2.4 ימים. 471 צפיות. Collab אושר. 4 תגובות - הכי הרבה בשבוע, ושתיים מהן של מעצבות אחרות (ענת ברוך שכטר, אירית פרייהייטר). הסיפור: \"לפרויקט של ענת כולם הגיעו באותו יום\". הועבר מ-9.12. בפייסבוק האישי 293 צפיות."
+    },
+    {
+      "date": "2026-12-11",
+      "time": "09:04",
+      "format": "קרוסלה קצרה (5 רוחב)",
+      "title": "לינוי כהן - הסלון בנתניה (שישי)",
+      "url": "https://www.instagram.com/p/DgzJiV2FekG/",
+      "reach": 91,
+      "likes": 2,
+      "comments": 0,
+      "saves": 0,
+      "shares": null,
+      "follows": 0,
+      "vsAvg": -81,
+      "young": true,
+      "note": "בן יומיים. 295 צפיות. **Collab לא אושר** - בראש הפוסט רק אלעד (ב-27.11 לינוי אישרה, והפוסט הגיע ל-1,071). הקרוסלה הראשונה לפי ההצעה המאושרת `2026-11-29-2` (שישי, קצרה, ממעצבת שכבר אישרה) - והפעם האישור לא הגיע. בפייסבוק האישי 251 צפיות - פי 2.8 מאינסטגרם."
+    },
+    {
+      "date": "2026-12-12",
+      "time": "20:07",
+      "format": "🎬 רילס - וידאו של אלעד (45 שנ׳, המוזיקה שלו)",
+      "title": "שרה איבגי - מטבח החוץ, באר גנים (רילס, מוצ\"ש)",
+      "url": "https://www.instagram.com/reel/Dg26I5OhuZo/",
+      "reach": 170,
+      "likes": 5,
+      "comments": 1,
+      "saves": 0,
+      "shares": 0,
+      "follows": null,
+      "vsAvg": null,
+      "young": true,
+      "note": "תמונת מצב אחרי ~9 שעות - בלי מסקנות. 257 צפיות, 28.6% מעל 3 שניות. Collab אושר (הופעה ראשונה של שרה). **באותו שלב חגית הייתה 94 ורעות 273.** הסיפור עם הומור (\"בעשר וחצי בבוקר כבר אכלנו בשר\"). בפייסבוק האישי - 401 צפיות ו-2 תגובות כבר הלילה."
+    }
+  ],
+  "star": {
+    "title": "אין כוכב השבוע · הכי טוב: ענת וייסברג - המטבח (10.12)",
+    "why": "157 אחרי 2.4 ימים (‎-68%), אבל 4 תגובות - הכי הרבה בשבוע - ושתיים מהן של מעצבות אחרות (ענת ברוך שכטר ואירית פרייהייטר, שאלעד צילם לה לפני שבועיים). Collab אושר. עוד צובר. ובמקום השני, לפתיחה: הרילס של שרה איבגי - 170 אחרי 9 שעות, כמעט פי 2 מחגית."
+  },
+  "weak": {
+    "title": "לינוי כהן - הסלון בנתניה (11.12) - 91",
+    "why": "Collab לא אושר הפעם, ולכן הפוסט הגיע רק לקהל של אלעד: 2 לייקים, 0 תגובות. אותה מעצבת, אותו משבצת (שישי 9:00), ב-27.11 עם Collab - 1,071. 🔎 אישור Collab פעם אחת לא מבטיח את הפעם הבאה."
+  },
+  "referencesSummary": "שלושה צלמים העלו השבוע, כולם נבדקו במטריקול. ושוב אותו דבר כמו בשבוע שעבר: הפוסט עם הזווית האישית מנצח את פוסט הפרויקט. מאור מויאל - הודעה על פרויקט מיוחד שהוא מתעד (שיקום בית כנסת ברובע היהודי, \"תמונות בקרוב\") - 143 מעורבות, מול 16-23 בשני פוסטי הפרויקט שלו באותו שבוע. אלנה מרגולין - רילס מאחורי הקלעים עם הומור (\"הבקסטייג' הזה מבוים\") - 117, מול 51 לרילס של מעצבת. Daniel Tzairi - 5. אבי קבלו - לא העלה באינסטגרם, ובממומן אין שינוי.",
+  "references": [
+    {
+      "name": "שי אפשטיין",
+      "handle": "shai.epstein.photography",
+      "source": "metricool",
+      "followers": 13815,
+      "postsThisWeek": 0,
+      "highlight": "לא העלה השבוע.",
+      "bestUrl": ""
+    },
+    {
+      "name": "אבי קבלו",
+      "handle": "avi.kabalo.photography",
+      "source": "metricool",
+      "followers": 8548,
+      "postsThisWeek": 0,
+      "highlight": "לא העלה באינסטגרם. ממומן (ספריית המודעות, 13.12): אין שינוי - אותן 9 מודעות פעילות, אותו סדר, אותו טקסט וכפתור \"שליחת הודעה\".",
+      "bestUrl": ""
+    },
+    {
+      "name": "אורן עמוס",
+      "handle": "oren.amos.photography",
+      "source": "metricool",
+      "followers": 7534,
+      "postsThisWeek": 0,
+      "highlight": "לא העלה השבוע.",
+      "bestUrl": ""
+    },
+    {
+      "name": "מאור מויאל",
+      "handle": "moyalmaor",
+      "source": "metricool",
+      "followers": 7206,
+      "postsThisWeek": 4,
+      "highlight": "הודעה על פרויקט מיוחד שהוא מתעד (שיקום בית כנסת ברובע היהודי, \"תמונות וסרטונים בקרוב\") - 138 לייקים. שני פוסטי פרויקט - 15-23. רילס \"בלי אנשים אין אדריכלות\" - 19.",
+      "bestUrl": "https://www.instagram.com/p/DgzEBrAiMUt/"
+    },
+    {
+      "name": "אלנה מרגולין",
+      "handle": "alenafoto",
+      "source": "metricool",
+      "followers": 6706,
+      "postsThisWeek": 2,
+      "highlight": "רילס מאחורי הקלעים עם הומור (\"הבקסטייג' הזה מבוים... בפועל סוחבים כיסאות\") - 106 לייקים, 11 תגובות. רילס של פרויקט מעצבת - 51.",
+      "bestUrl": "https://www.instagram.com/reel/DgzJHLfsrYD/"
+    },
+    {
+      "name": "מירב פלברג",
+      "handle": "merav.felberg.photographer",
+      "source": "metricool",
+      "followers": 6382,
+      "postsThisWeek": 0,
+      "highlight": "לא העלתה השבוע.",
+      "bestUrl": ""
+    },
+    {
+      "name": "אורית ארנון",
+      "handle": "orit.arnon.photographer",
+      "source": "metricool",
+      "followers": 4655,
+      "postsThisWeek": 0,
+      "highlight": "לא העלתה השבוע.",
+      "bestUrl": ""
+    },
+    {
+      "name": "קרין רוונה",
+      "handle": "karinravenna_photography",
+      "source": "metricool",
+      "followers": 3688,
+      "postsThisWeek": 0,
+      "highlight": "לא העלתה השבוע.",
+      "bestUrl": ""
+    },
+    {
+      "name": "Daniel Tzairi",
+      "handle": "danieltz_interior_photography",
+      "source": "metricool",
+      "followers": 3101,
+      "postsThisWeek": 1,
+      "highlight": "נחלה בבני ראם - 5.",
+      "bestUrl": "https://www.instagram.com/p/Dg2zlWaCIuv/"
+    }
+  ],
+  "designers": [
+    {
+      "name": "לירון חפץ",
+      "handle": "liron_hefetz_interiordesign",
+      "post": "6.12 · רילס",
+      "url": "https://www.instagram.com/reel/DgndO78Bb5P/",
+      "collab": false,
+      "commented": null,
+      "storyShare": null,
+      "comments": 2,
+      "otherComments": null,
+      "commentsVsAvg": 14,
+      "savesShares": 0,
+      "rating": "😶",
+      "note": "בלי Collab - לירון לא אישרה, ולכן תויגה בטקסט בלבד (כמתוכנן). 222."
+    },
+    {
+      "name": "ענת וייסברג",
+      "handle": "anat.weissberg.interior.design",
+      "post": "10.12 · המטבח ופינת האוכל",
+      "url": "https://www.instagram.com/p/Dgxw_ZhFT8P/",
+      "collab": true,
+      "commented": false,
+      "storyShare": null,
+      "comments": 4,
+      "otherComments": 2,
+      "commentsVsAvg": 129,
+      "savesShares": 1,
+      "rating": "🙂",
+      "note": "Collab אושר. ענת לא הגיבה, אבל שתי מעצבות אחרות כן (ענת ברוך שכטר, אירית פרייהייטר). 157 - צעיר."
+    },
+    {
+      "name": "לינוי כהן",
+      "handle": "linoycohen_design",
+      "post": "11.12 · הסלון בנתניה (שישי)",
+      "url": "https://www.instagram.com/p/DgzJiV2FekG/",
+      "collab": false,
+      "commented": false,
+      "storyShare": null,
+      "comments": 0,
+      "otherComments": 0,
+      "commentsVsAvg": -100,
+      "savesShares": 0,
+      "rating": "😶",
+      "note": "Collab לא אושר הפעם (ב-27.11 אישרה, 1,071). 91 - החלש בשבוע."
+    },
+    {
+      "name": "שרה איבגי",
+      "handle": "evgiazoulay",
+      "post": "12.12 · רילס מטבח חוץ (מוצ\"ש)",
+      "url": "https://www.instagram.com/reel/Dg26I5OhuZo/",
+      "collab": true,
+      "commented": null,
+      "storyShare": null,
+      "comments": 1,
+      "otherComments": null,
+      "commentsVsAvg": null,
+      "savesShares": 0,
+      "rating": "❔",
+      "note": "הופעה ראשונה. Collab אושר. 170 אחרי ~9 שעות - צעיר."
+    }
+  ],
+  "facebook": {
+    "avgReach": 48,
+    "summary": "שבוע שביעי חלש בדף: ענת 25, לינוי 16, מול ממוצע 48 (הממוצע ממשיך לרדת - היה 57). מטריקול לא מחזיר רילס בפייסבוק. אין מועמד לקידום בפייסבוק.",
+    "posts": [
+      {
+        "date": "2026-12-06",
+        "time": "20:05",
+        "format": "רילס",
+        "title": "רילס לירון",
+        "url": null,
+        "reach": null,
+        "reactions": null,
+        "comments": null,
+        "shares": null,
+        "clicks": null,
+        "vsAvg": null,
+        "igReach": 222,
+        "young": false,
+        "note": "מטריקול לא מחזיר רילס בפייסבוק."
+      },
+      {
+        "date": "2026-12-10",
+        "time": "20:04",
+        "format": "אלבום",
+        "title": "ענת וייסברג - המטבח",
+        "url": "https://facebook.com/2159408711605560/posts/2236148760598221",
+        "reach": 25,
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0,
+        "clicks": 2,
+        "vsAvg": -48,
+        "igReach": 157,
+        "young": true,
+        "note": ""
+      },
+      {
+        "date": "2026-12-11",
+        "time": "09:03",
+        "format": "אלבום",
+        "title": "לינוי כהן - הסלון",
+        "url": "https://facebook.com/2159408711605560/posts/2236748230538274",
+        "reach": 16,
+        "reactions": 1,
+        "comments": 0,
+        "shares": 0,
+        "clicks": 1,
+        "vsAvg": -67,
+        "igReach": 91,
+        "young": true,
+        "note": ""
+      },
+      {
+        "date": "2026-12-12",
+        "time": "20:07",
+        "format": "רילס",
+        "title": "רילס שרה איבגי",
+        "url": null,
+        "reach": null,
+        "reactions": null,
+        "comments": null,
+        "shares": null,
+        "clicks": null,
+        "vsAvg": null,
+        "igReach": 170,
+        "young": true,
+        "note": "מטריקול לא מחזיר רילס בפייסבוק."
+      }
+    ]
+  },
+  "facebookPersonal": {
+    "summary": "שוב, בפרופיל האישי הפוסטים הגיעו ליותר אנשים מאשר באינסטגרם: שרה 401 צפיות כבר בלילה הראשון (באינסטגרם 170), ענת 293 (157), לינוי 251 (91). אבל המעורבות נמוכה מהממוצע שלו (5-7 ריאקשנים מול ~10). הרילס של לירון (6.12) לא נראה בפרופיל - כמו הגינה של טלי בשבוע שעבר. מהשבוע שעבר (סופי): חגית 625, מיכל 607.",
+    "avgReactions": 10,
+    "avgComments": 3,
+    "posts": [
+      {
+        "date": "2026-12-06",
+        "time": "20:00",
+        "type": "רילס של אלעד",
+        "title": "רילס לירון",
+        "url": null,
+        "reactions": null,
+        "comments": null,
+        "shares": null,
+        "designersCommented": null,
+        "note": "לא נראה בפרופיל - כנראה לא שותף"
+      },
+      {
+        "date": "2026-12-10",
+        "time": "20:00",
+        "type": "שיתוף",
+        "title": "ענת וייסברג - המטבח",
+        "url": null,
+        "reactions": 5,
+        "comments": 0,
+        "shares": 1,
+        "designersCommented": null,
+        "note": "293 צפיות"
+      },
+      {
+        "date": "2026-12-11",
+        "time": "09:00",
+        "type": "שיתוף",
+        "title": "לינוי כהן - הסלון",
+        "url": null,
+        "reactions": 6,
+        "comments": 0,
+        "shares": 1,
+        "designersCommented": null,
+        "note": "251 צפיות - פי 2.8 מאינסטגרם"
+      },
+      {
+        "date": "2026-12-12",
+        "time": "20:00",
+        "type": "רילס של אלעד",
+        "title": "רילס שרה איבגי",
+        "url": null,
+        "reactions": 7,
+        "comments": 2,
+        "shares": null,
+        "designersCommented": false,
+        "note": "401 צפיות אחרי ~14 שעות"
+      }
+    ]
+  },
+  "extra": {
+    "title": "עדכון מהשבוע הקודם, הקהל והרילסים",
+    "text": "עדכון מהשבוע הקודם (סופי, מול 519 של אז): מיכל שילוני 320 (‎-38%, הכי גבוה בשבוע ההוא) · אירית 257 · לימור 249 · טלי 160 · רילס חגית 224 (29.5% מעל 3 שניות). ממוצע השבוע ההוא עודכן בגרף ל-242 (היה 144). שבועיים ברצף מתחת ל-250 - אחרי ארבעה שבועות של 400-614. הקהל: 69% לא-עוקבים (1,640 מתוך 2,363, סכום יומי) - ירד מ-79%, וחשיפת החשבון ירדה ל-209-530 ביום (בשבוע שעבר 400-844). המודעות הגיעו ל-761 איש (בשבוע שעבר 895), כך שחלק מהלא-עוקבים הוא מהכסף. היום עם הכי הרבה לא-עוקבים: ראשון 6.12 (386) - יום הרילס של לירון. סטוריז: 13 (בשבוע שעבר 7), ממוצע 45; הכי נצפה 10.12 אחה\"צ - 186 (יום ענת). רילסים - אורך מול שימור: רעות 27 שנ׳ - 34.9% ו-511; חגית 32 שנ׳ - 29.5% ו-224; שרה 45 שנ׳ - 28.6% (צעיר); לירון 60 שנ׳ - 24.7% ו-222. 🔎 הקצר שומר טוב יותר (חן, 55 שנ׳ ו-36.8%, הוא היוצא מן הכלל). עוקבים: 2,671 (ללא שינוי - 5 נוספו, 6 עזבו)."
+  },
+  "audience": {
+    "nonFollowerPct": 69,
+    "followerReach": 723,
+    "nonFollowerReach": 1640,
+    "peakDay": "2026-12-06 (386 לא-עוקבים - יום הרילס של לירון)",
+    "stories": {
+      "count": 13,
+      "avgReach": 45,
+      "top": "10.12 אחה\"צ - 186 (יום ענת)"
+    },
+    "cities": [],
+    "byFormat": {
+      "AD": {
+        "views": 1474,
+        "reach": 761
+      },
+      "REEL": {
+        "views": 2248,
+        "reach": 607
+      },
+      "CAROUSEL_CONTAINER": {
+        "views": 3757,
+        "reach": 901
+      },
+      "POST": {
+        "views": 52,
+        "reach": 4
+      },
+      "STORY": {
+        "views": 805,
+        "reach": 340
+      }
+    }
+  },
+  "promote": {
+    "summary": "שבוע חלש מאוד - ולכן, לפי הכלל, נבחר הפוסט הכי טוב של השבוע ביחס לגיל שלו: המטבח ופינת האוכל של ענת וייסברג (10.12, 6 תמונות לאורך). האסטרטג ממליץ על שני הקידומים, 10₪ כל אחד, ראשון-שישי (עם \"קהל רחב - דצמבר\" 50₪ - 70₪ ליום). חלופה: מיכל שילוני (4.12). בפייסבוק אין מועמד. זה השבוע הרביעי ברצף שהקידום התומך לא יוצא לפועל - האסטרטג מבקש מעדי החלטה אחת: \"כן\" קבוע כל ראשון, או השהיה עד ינואר. ממתין לעדי.",
+    "candidates": [
+      {
+        "title": "קידום תומך · ענת וייסברג - המטבח ופינת האוכל (אינסטגרם · 6 תמונות)",
+        "url": "https://www.instagram.com/p/Dgxw_ZhFT8P/",
+        "date": "2026-12-10",
+        "why": "157 אחרי 2.4 ימים (מיכל באותו גיל 112), 4 תגובות - שתיים של מעצבות אחרות, Collab. לא מופיע בקמפיין של דצמבר. חולשות: מספרים נמוכים בפני עצמם, שמירה אחת.",
+        "decision": "✅ האסטרטג: שני הקידומים - חשיפה לקהל החם 10₪ + מעורבות לקהל דומה 10₪ (הקהל החם מוחרג), ראשון-שישי. ממתין לעדי."
+      },
+      {
+        "title": "מיכל שילוני - פרויקט מלא (אינסטגרם · 8 אורך)",
+        "url": "https://www.instagram.com/p/DghH4MwmjNU/",
+        "date": "2026-12-04",
+        "why": "320 סופי - הגבוה מהשבועיים, Collab. 0 שמירות, וכבר בת 9 ימים.",
+        "decision": "↪️ חלופה."
+      },
+      {
+        "title": "רילס לירון · לינוי - הסלון · רילס שרה · לינוי - פינת אוכל (27.11)",
+        "url": "",
+        "date": "2026-12-13",
+        "why": "לירון 222 בלי Collab · לינוי 91 בלי Collab · שרה צעירה מדי (מועמדת טבעית לשבוע הבא) · פינת האוכל הומלצה פעמיים ולא רצה, וכבר בת יותר משבועיים.",
+        "decision": "❌ לא השבוע."
+      },
+      {
+        "title": "פייסבוק",
+        "url": "",
+        "date": "2026-12-13",
+        "why": "ענת 25, לינוי 16 מול ממוצע הדף 48.",
+        "decision": "❌ אין מועמד."
+      }
+    ]
+  },
+  "suggestions": [
+    {
+      "id": "2026-12-13-1",
+      "text": "פוסט גיבוי שמאושר מראש. השבוע עלו רק 4 פוסטים: ב-8.12 וב-9.12 לא עלה כלום, כי הטקסטים של אירית וענת חיכו לאישור ולא תוזמנו (ענת עלתה רק ב-10.12, ואירית עוד לא). בשבועיים האחרונים הפוסטים החדשים הגיעו ל-160-242 בממוצע. ההצעה: להחזיק תמיד פוסט אחד שאושר עד הסוף (תמונות, טקסט ואלעד), מפרויקט שלא תלוי בתאריך. אם עד 12:00 ביום שלפני פוסט מתוכנן הוא עוד לא מתוזמן במטריקול, הרכזת מתזמנת את הגיבוי, והפוסט המתוכנן זז ליום אחר. בודקים שבועיים (14-27.12): אף יום מתוכנן בלי פוסט (חוץ מיום החופש).",
+      "owner": "מתכננת התוכן (מכינה את הגיבוי) + רכזת הפרסום (מתזמנת)"
+    }
+  ],
+  "history": [
+    {
+      "weekStart": "2026-09-20",
+      "posts": 7,
+      "avgReach": 159,
+      "avgSavesShares": 0.14,
+      "avgComments": 1,
+      "followers": null
+    },
+    {
+      "weekStart": "2026-09-27",
+      "posts": 1,
+      "avgReach": 181,
+      "avgSavesShares": 0,
+      "avgComments": 2,
+      "followers": null
+    },
+    {
+      "weekStart": "2026-10-04",
+      "posts": 3,
+      "avgReach": 218,
+      "avgSavesShares": 0.33,
+      "avgComments": 3,
+      "followers": 2793
+    },
+    {
+      "weekStart": "2026-10-11",
+      "posts": 5,
+      "avgReach": 555,
+      "avgSavesShares": 3.8,
+      "avgComments": 6.2,
+      "followers": 2799
+    },
+    {
+      "weekStart": "2026-10-18",
+      "posts": 7,
+      "avgReach": 305,
+      "avgSavesShares": 1.14,
+      "avgComments": 3.86,
+      "followers": 2804
+    },
+    {
+      "weekStart": "2026-10-25",
+      "posts": 6,
+      "avgReach": 575,
+      "avgSavesShares": 2.83,
+      "avgComments": 3.83,
+      "followers": 2623
+    },
+    {
+      "weekStart": "2026-11-01",
+      "posts": 6,
+      "avgReach": 426,
+      "avgSavesShares": 1.5,
+      "avgComments": 2.67,
+      "followers": 2630
+    },
+    {
+      "weekStart": "2026-11-08",
+      "posts": 6,
+      "avgReach": 398,
+      "avgSavesShares": 2,
+      "avgComments": 2.5,
+      "followers": 2644
+    },
+    {
+      "weekStart": "2026-11-15",
+      "posts": 6,
+      "avgReach": 536,
+      "avgSavesShares": 13.67,
+      "avgComments": 2.5,
+      "followers": 2654
+    },
+    {
+      "weekStart": "2026-11-22",
+      "posts": 6,
+      "avgReach": 614,
+      "avgSavesShares": 3.17,
+      "avgComments": 2.33,
+      "followers": 2662
+    },
+    {
+      "weekStart": "2026-11-29",
+      "posts": 5,
+      "avgReach": 242,
+      "avgSavesShares": 0.6,
+      "avgComments": 2,
+      "followers": 2671
+    },
+    {
+      "weekStart": "2026-12-06",
+      "posts": 4,
+      "avgReach": 160,
+      "avgSavesShares": 0.25,
+      "avgComments": 1.75,
+      "followers": 2671
+    }
+  ]
+}
