@@ -1,0 +1,90 @@
+{
+  "feed": {
+    "file": "feed-clean.jpg",
+    "size": "1080x1350",
+    "cells": [
+      {
+        "src": "טלי נחמיאס - פרויקט בית עוזיאל/Interior/02.jpg",
+        "source": "1600x1067",
+        "crop": {
+          "x": 0,
+          "y": 37,
+          "w": 1600,
+          "h": 994
+        },
+        "keptWidth": 100,
+        "keptHeight": 93.2,
+        "cell": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 671
+        },
+        "upscaled": false
+      },
+      {
+        "src": "טלי נחמיאס - פרויקט בית עוזיאל/Outside/150.jpg",
+        "source": "1600x1067",
+        "crop": {
+          "x": 0,
+          "y": 37,
+          "w": 1600,
+          "h": 994
+        },
+        "keptWidth": 100,
+        "keptHeight": 93.2,
+        "cell": {
+          "x": 0,
+          "y": 679,
+          "w": 1080,
+          "h": 671
+        },
+        "upscaled": false
+      }
+    ]
+  },
+  "story": {
+    "file": "source/story-photos.jpg",
+    "size": "1080x1390",
+    "cells": [
+      {
+        "src": "טלי נחמיאס - פרויקט בית עוזיאל/Interior/02.jpg",
+        "source": "1600x1067",
+        "crop": {
+          "x": 0,
+          "y": 22,
+          "w": 1600,
+          "h": 1024
+        },
+        "keptWidth": 100,
+        "keptHeight": 96,
+        "cell": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 691
+        },
+        "upscaled": false
+      },
+      {
+        "src": "טלי נחמיאס - פרויקט בית עוזיאל/Outside/150.jpg",
+        "source": "1600x1067",
+        "crop": {
+          "x": 0,
+          "y": 22,
+          "w": 1600,
+          "h": 1024
+        },
+        "keptWidth": 100,
+        "keptHeight": 96,
+        "cell": {
+          "x": 0,
+          "y": 699,
+          "w": 1080,
+          "h": 691
+        },
+        "upscaled": false
+      }
+    ]
+  }
+}
