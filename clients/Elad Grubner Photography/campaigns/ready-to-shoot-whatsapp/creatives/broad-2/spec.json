@@ -1,0 +1,14 @@
+{
+  "_note": "סט 2 · קרן טויטו · סטורי וריל בלבד. בלוק התמונות (source/story-photos.jpg, 1080x1390) הורכב מראש ב-work/compose.mjs לפי work/sets.json: Interior/07 למעלה ו-Interior/20 למטה, כל אחד 1080x691, רווח לבן של 8. הטקסט: הנוסח המאושר שרץ בדצמבר, עד שהקופירייטר כותב נוסח חדש לכיוון 'פרויקט מוכן'. אותו עיצוב כמו broad-2026-12/creatives/maymuna-stairs-v2/spec.json. הרצה מתיקיית הפרויקט הראשית: node .claude/skills/ad-creative-design/render.mjs \"<הנתיב לקובץ הזה>\".",
+  "title": "סטורי · סט 2 · קרן טויטו",
+  "subtitle": "פרויקט מוכן לצילום · קובץ לסטורי ולריל בלבד",
+  "out": "render",
+  "storyTop": 200,
+  "ads": [
+    {
+      "id": "story", "label": "סט 2 · קרן טויטו", "layout": "editorial", "format": "story", "headerBottom": 530,
+      "images": [ { "src": "source/story-photos.jpg", "pos": "50% 50%" } ],
+      "text": { "headline": "מעצבות ומעצבי פנים?", "sub": "מצלמים פרויקט ומקבלים 3 רילסים במתנה", "highlight": "3 רילסים במתנה" }
+    }
+  ]
+}
