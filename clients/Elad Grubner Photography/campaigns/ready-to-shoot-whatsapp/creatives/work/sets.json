@@ -5,12 +5,11 @@
       "id": "broad-1",
       "blocks": {
         "feed": { "W": 1080, "H": 1350, "out": "feed-clean.jpg", "cells": [
-          { "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/138.jpg", "x": 0, "y": 0, "w": 1080, "h": 812 },
-          { "src": "שירן פורת - פרויקט פתח תקווה/Interior/05.jpg", "x": 0, "y": 820, "w": 353, "h": 530 },
-          { "src": "בלה חננייב - פרויקט שדרות/Interior/01.jpg", "x": 361, "y": 820, "w": 719, "h": 530 } ] },
+          { "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/140.jpg", "x": 0, "y": 0, "w": 1080, "h": 671, "fy": 0.25 },
+          { "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/145.jpg", "x": 0, "y": 679, "w": 1080, "h": 671, "fy": 0.25 } ] },
         "story": { "W": 1080, "H": 1390, "out": "source/story-photos.jpg", "cells": [
-          { "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/138.jpg", "x": 0, "y": 0, "w": 1080, "h": 691 },
-          { "src": "בלה חננייב - פרויקט שדרות/Interior/01.jpg", "x": 0, "y": 699, "w": 1080, "h": 691 } ] }
+          { "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/140.jpg", "x": 0, "y": 0, "w": 1080, "h": 691, "fy": 0.25 },
+          { "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/145.jpg", "x": 0, "y": 699, "w": 1080, "h": 691, "fy": 0.25 } ] }
       }
     },
     {

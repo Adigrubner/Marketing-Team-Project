@@ -1,14 +1,27 @@
 {
-  "_note": "סט 1 · תיק עבודות - עליא, בלה · סטורי וריל בלבד. בלוק התמונות (source/story-photos.jpg, 1080x1390) הורכב מראש ב-work/compose.mjs לפי work/sets.json: Outside/138 של עליא גפארי למעלה ו-Interior/01 של בלה חננייב למטה, כל אחד 1080x691, רווח לבן של 8 (הצילום של שירן נכנס רק לפיד). הטקסט: הנוסח המאושר שרץ בדצמבר, עד שהקופירייטר כותב נוסח חדש לכיוון 'פרויקט מוכן'. אותו עיצוב כמו broad-2026-12/creatives/maymuna-stairs-v2/spec.json. הרצה מתיקיית הפרויקט הראשית: node .claude/skills/ad-creative-design/render.mjs \"<הנתיב לקובץ הזה>\".",
-  "title": "סטורי · סט 1 · תיק עבודות - עליא, בלה",
+  "_note": "סט 1 · גרסה 2 (15.12) · הפרגולה של עליא גפארי · סטורי וריל בלבד. בלוק התמונות (source/story-photos.jpg, 1080x1390) הורכב מראש ב-work/compose.mjs לפי work/sets.json: Outside/140 (הפרגולה, עליא יושבת על הספה) למעלה ו-Outside/145 (מהכיוון השני, השמש מתחת לקורה) למטה, כל אחד 1080x691, רווח לבן של 8. גרסה 1 (תיק עבודות - עליא, שירן, בלה) נפסלה ע\"י אלעד ב-14.12, והיא שמורה ב-../broad-1-v1/. הטקסט: הנוסח הזמני שרץ בדצמבר, לא שונה - הקופירייטר מחליף אותו בכל הסטים אחרי האישור של עדי. אותו עיצוב כמו broad-2026-12/creatives/maymuna-stairs-v2/spec.json. הרצה מתיקיית הפרויקט הראשית: node .claude/skills/ad-creative-design/render.mjs \"<הנתיב לקובץ הזה>\".",
+  "title": "סטורי · סט 1 · הפרגולה של עליא (גרסה 2)",
   "subtitle": "פרויקט מוכן לצילום · קובץ לסטורי ולריל בלבד",
   "out": "render",
   "storyTop": 200,
   "ads": [
     {
-      "id": "story", "label": "סט 1 · תיק עבודות - עליא, בלה", "layout": "editorial", "format": "story", "headerBottom": 530,
-      "images": [ { "src": "source/story-photos.jpg", "pos": "50% 50%" } ],
-      "text": { "headline": "מעצבות ומעצבי פנים?", "sub": "מצלמים פרויקט ומקבלים 3 רילסים במתנה", "highlight": "3 רילסים במתנה" }
+      "id": "story",
+      "label": "סט 1 · הפרגולה של עליא - 140, 145",
+      "layout": "editorial",
+      "format": "story",
+      "headerBottom": 530,
+      "images": [
+        {
+          "src": "source/story-photos.jpg",
+          "pos": "50% 50%"
+        }
+      ],
+      "text": {
+        "headline": "מעצב/ת פנים?",
+        "sub": "צילום הפרויקט + 3 רילסים ערוכים במתנה",
+        "highlight": "3 רילסים ערוכים במתנה"
+      }
     }
   ]
 }

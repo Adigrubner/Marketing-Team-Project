@@ -4,59 +4,40 @@
     "size": "1080x1350",
     "cells": [
       {
-        "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/138.jpg",
+        "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/140.jpg",
         "source": "1600x1067",
         "crop": {
-          "x": 91,
-          "y": 0,
-          "w": 1419,
-          "h": 1067
+          "x": 0,
+          "y": 18,
+          "w": 1600,
+          "h": 994
         },
-        "keptWidth": 88.7,
-        "keptHeight": 100,
+        "keptWidth": 100,
+        "keptHeight": 93.2,
         "cell": {
           "x": 0,
           "y": 0,
           "w": 1080,
-          "h": 812
+          "h": 671
         },
         "upscaled": false
       },
       {
-        "src": "שירן פורת - פרויקט פתח תקווה/Interior/05.jpg",
-        "source": "1067x1600",
-        "crop": {
-          "x": 1,
-          "y": 0,
-          "w": 1066,
-          "h": 1600
-        },
-        "keptWidth": 99.9,
-        "keptHeight": 100,
-        "cell": {
-          "x": 0,
-          "y": 820,
-          "w": 353,
-          "h": 530
-        },
-        "upscaled": false
-      },
-      {
-        "src": "בלה חננייב - פרויקט שדרות/Interior/01.jpg",
+        "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/145.jpg",
         "source": "1600x1067",
         "crop": {
-          "x": 77,
-          "y": 0,
-          "w": 1447,
-          "h": 1067
+          "x": 0,
+          "y": 18,
+          "w": 1600,
+          "h": 994
         },
-        "keptWidth": 90.4,
-        "keptHeight": 100,
+        "keptWidth": 100,
+        "keptHeight": 93.2,
         "cell": {
-          "x": 361,
-          "y": 820,
-          "w": 719,
-          "h": 530
+          "x": 0,
+          "y": 679,
+          "w": 1080,
+          "h": 671
         },
         "upscaled": false
       }
@@ -67,11 +48,11 @@
     "size": "1080x1390",
     "cells": [
       {
-        "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/138.jpg",
+        "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/140.jpg",
         "source": "1600x1067",
         "crop": {
           "x": 0,
-          "y": 22,
+          "y": 11,
           "w": 1600,
           "h": 1024
         },
@@ -86,11 +67,11 @@
         "upscaled": false
       },
       {
-        "src": "בלה חננייב - פרויקט שדרות/Interior/01.jpg",
+        "src": "Alia Gafari - פרויקט אום אל פאחם/Outside/145.jpg",
         "source": "1600x1067",
         "crop": {
           "x": 0,
-          "y": 22,
+          "y": 11,
           "w": 1600,
           "h": 1024
         },
