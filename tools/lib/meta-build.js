@@ -159,8 +159,16 @@ export function judgeExistingAdSet(meta, plan, { accountId }) {
   const acct = String(meta?.account_id ?? '').replace(/^act_/, '');
   if (acct !== String(accountId ?? '').replace(/^act_/, '')) problems.push('הקבוצה לא נמצאת בחשבון המודעות של הלקוח');
   if (String(meta?.campaign_id) !== String(t.campaign_id)) problems.push(`הקבוצה שייכת לקמפיין אחר (${meta?.campaign_id}), לא לזה שבתוכנית (${t.campaign_id})`);
-  if (meta?.destination_type !== 'WHATSAPP' || meta?.optimization_goal !== 'CONVERSATIONS') {
-    problems.push(`זו לא קבוצה של שיחות בוואטסאפ (יעד: ${meta?.destination_type || '?'}, אופטימיזציה: ${meta?.optimization_goal || '?'})`);
+  // שיחות (ברירת המחדל) או לידים דרך הודעות (optimize_for: "leads") - לפי התוכנית
+  const wa = whatsappOptimizationOf(plan) || WHATSAPP_OPTIMIZATIONS.conversations;
+  if (meta?.destination_type !== 'WHATSAPP' || meta?.optimization_goal !== wa.optimization_goal) {
+    problems.push(
+      `זו לא קבוצה של ${wa.he} (יעד: ${meta?.destination_type || '?'}, אופטימיזציה: ${meta?.optimization_goal || '?'}, ` +
+      `ולתוכנית הזו צריך WHATSAPP עם ${wa.optimization_goal})` +
+      (meta?.destination_type === 'WHATSAPP' && meta?.optimization_goal === WHATSAPP_OPTIMIZATIONS.leads.optimization_goal
+        ? '. לקבוצה של לידים: optimize_for "leads" בתוכנית'
+        : '')
+    );
   }
   if (['DELETED', 'ARCHIVED'].includes(meta?.effective_status)) problems.push(`הקבוצה ${meta.effective_status === 'DELETED' ? 'נמחקה' : 'בארכיון'}`);
 
@@ -287,6 +295,38 @@ export const goalOf = (plan) => plan?.goal ?? 'whatsapp';
 export const promoteGoalOf = (plan) =>
   typeof plan?.goal === 'string' && Object.hasOwn(PROMOTE_GOALS, plan.goal) ? PROMOTE_GOALS[plan.goal] : null;
 export const isPromoteGoalPlan = (plan) => Boolean(promoteGoalOf(plan));
+
+// --- על מה Meta לומדת בקמפיין וואטסאפ (optimize_for) - מ-16.12.2026 ---
+// (עדי, 14.12: "כן, מאשרת" - הרחבה של הכלי למטרת "לידים" אם הבדיקה ב-Ads Manager יוצאת ב' או ג'. יצאה ב' בפועל.)
+// בלי optimize_for (או "conversations"): שיחות - OUTCOME_ENGAGEMENT עם CONVERSATIONS, בדיוק כמו קודם.
+// optimize_for: "leads": "לידים דרך הודעות" (Maximize number of leads) - OUTCOME_LEADS, יעד WHATSAPP.
+//   Meta לומדת מהשיחות שהעסק סימן בהן Lead (תוויות בוואטסאפ ביזנס), לא מכל שיחה. לפי Meta ומדריכים: דורש לפחות
+//   10 אירועי ליד ב-30 יום, ונפתח לחשבונות בהדרגה.
+// ⚠️ בקמפיין חדש --check לא בודק את הקבוצה (Meta צריכה קמפיין קיים), ולכן האופטימיזציה מוכרעת רק ב---confirm.
+//   נוסה 16.12.2026: campaign_spec עם validate_only (בקשת קבוצה בלי קמפיין) מחזיר code 2 "unexpected error" גם לקבוצת
+//   שיחות תקינה - לא דרך לבדוק. בקבוצה בתוך קמפיין לידים קיים (add_to_campaign) --check כן בודק אותה.
+// ⚠️ את הערך של האופטימיזציה Meta לא מתעדת ל-WhatsApp (נבדק 16.12.2026: בתיעוד של click-to-WhatsApp, ל-OUTCOME_LEADS
+//   מופיע רק CONVERSATIONS). LEAD_GENERATION הוא "Maximize number of leads" בשאר הלידים. ההכרעה: מה ש-Meta עונה ב---check.
+export const WHATSAPP_OPTIMIZATIONS = {
+  conversations: {
+    he: 'שיחות בוואטסאפ',
+    meta: 'OUTCOME_ENGAGEMENT · אופטימיזציה CONVERSATIONS (כמה שיותר שיחות)',
+    objective: 'OUTCOME_ENGAGEMENT',
+    optimization_goal: 'CONVERSATIONS',
+  },
+  leads: {
+    he: 'לידים דרך הודעות בוואטסאפ',
+    meta: 'OUTCOME_LEADS · יעד WHATSAPP · אופטימיזציה LEAD_GENERATION ("Maximize number of leads" - לפי תוויות ה-Lead בוואטסאפ ביזנס)',
+    objective: 'OUTCOME_LEADS',
+    optimization_goal: 'LEAD_GENERATION',
+  },
+};
+// ההגדרות של האופטימיזציה, או null אם optimize_for לא מוכר
+export const whatsappOptimizationOf = (plan) => {
+  const k = plan?.optimize_for ?? 'conversations';
+  return typeof k === 'string' && Object.hasOwn(WHATSAPP_OPTIMIZATIONS, k) ? WHATSAPP_OPTIMIZATIONS[k] : null;
+};
+export const isLeadsPlan = (plan) => goalOf(plan) === 'whatsapp' && plan?.optimize_for === 'leads';
 
 // הגבלת תדירות - רק בחשיפה. לפי Meta: frequency_control_specs נכתב רק כשהאופטימיזציה היא REACH (או THRUPLAY),
 // והחשיפות והימים בין 1 ל-90 (התיעוד של Ad Set, נבדק 1.11.2026). ברירת המחדל: עד 2 חשיפות לאדם בכל 7 ימים.
@@ -496,8 +536,8 @@ export function validatePlan(plan, { safety, fileExists, today = new Date() }) {
 
   if (!isMultiAdPlan(plan)) {
     if (hasAdSets(plan)) errors.push('ad_sets נתמך רק בתוכנית עם רשימת מודעות (ads), לא בפורמט הישן');
-    if (plan.goal !== undefined || plan.frequency_cap !== undefined) {
-      errors.push('goal ו-frequency_cap נתמכים רק בתוכנית עם רשימת מודעות (ads), לא בפורמט הישן');
+    if (plan.goal !== undefined || plan.frequency_cap !== undefined || plan.optimize_for !== undefined) {
+      errors.push('goal, frequency_cap ו-optimize_for נתמכים רק בתוכנית עם רשימת מודעות (ads), לא בפורמט הישן');
     }
     // הפורמט הישן - הבדיקות כמו שהיו
     need(typeof plan.link_url === 'string' && /^https?:\/\//.test(plan.link_url), 'חסר link_url תקין (לאן המודעה מפנה)');
@@ -515,12 +555,23 @@ export function validatePlan(plan, { safety, fileExists, today = new Date() }) {
     errors.push(`goal "${plan.goal}" לא מוכר. מותר: "reach" (קידום חשיפה של פוסט קיים), "engagement" (קידום מעורבות של פוסט קיים), או בלי goal (שיחות בוואטסאפ)`);
   } else if (promote) {
     errors.push(...validatePromoteGoal(plan, promote));
+    if (plan.optimize_for !== undefined) {
+      errors.push(`optimize_for (שיחות / לידים) שייך רק לקמפיין וואטסאפ. ב${promote.he} מורידים אותו`);
+    }
   } else {
     need(
       plan.destination === 'whatsapp',
       'destination חייב להיות "whatsapp" (שיחות בוואטסאפ). לקידום פוסט קיים בלי וואטסאפ: goal "reach" (חשיפה) או "engagement" (מעורבות)'
     );
-    need(!plan.objective || plan.objective === 'OUTCOME_ENGAGEMENT', 'למודעת וואטסאפ המטרה היא OUTCOME_ENGAGEMENT');
+    const wa = whatsappOptimizationOf(plan);
+    if (!wa) {
+      errors.push(`optimize_for "${plan.optimize_for}" לא מוכר. מותר: "conversations" (שיחות - ברירת המחדל) או "leads" (לידים דרך הודעות)`);
+    } else {
+      need(
+        !plan.objective || plan.objective === wa.objective,
+        `במודעת וואטסאפ של ${wa.he} המטרה היא ${wa.objective}. מורידים את objective (הכלי קובע אותה לפי optimize_for)`
+      );
+    }
     if (plan.frequency_cap !== undefined) {
       errors.push('frequency_cap (הגבלת תדירות) אפשרי רק בקידום חשיפה (goal: "reach"). Meta לא מקבלת אותו באופטימיזציה לשיחות');
     }
@@ -937,7 +988,9 @@ export function judgeAccountBudget(running, planTotalIls, safety, now = new Date
 export function buildCampaign(plan) {
   return {
     name: plan.name,
-    objective: isMultiAdPlan(plan) ? promoteGoalOf(plan)?.objective || 'OUTCOME_ENGAGEMENT' : plan.objective || 'OUTCOME_LEADS',
+    objective: isMultiAdPlan(plan)
+      ? promoteGoalOf(plan)?.objective || whatsappOptimizationOf(plan)?.objective || 'OUTCOME_ENGAGEMENT'
+      : plan.objective || 'OUTCOME_LEADS',
     special_ad_categories: plan.special_ad_categories || [],
     // התקציב יושב באד-סט, וכל אד-סט שומר על התקציב שלו (בלי העברה בין אד-סטים).
     is_adset_budget_sharing_enabled: false,
@@ -1036,7 +1089,8 @@ export function buildAdSet(plan, { campaignId, env, safety, adSet = adSetsOf(pla
     campaign_id: campaignId,
     daily_budget: Math.round(adSet.daily_budget_ils * 100),
     billing_event: 'IMPRESSIONS',
-    optimization_goal: 'CONVERSATIONS',
+    // שיחות (ברירת המחדל) או לידים דרך הודעות (optimize_for: "leads")
+    optimization_goal: (whatsappOptimizationOf(plan) || WHATSAPP_OPTIMIZATIONS.conversations).optimization_goal,
     bid_strategy: 'LOWEST_COST_WITHOUT_CAP',
     destination_type: 'WHATSAPP',
     promoted_object: {

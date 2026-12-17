@@ -20,11 +20,13 @@ if (!outDir) {
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8').replace(/^﻿/, ''));
 const report = readJson(reportPath);
 const summary = existsSync(summaryPath) ? readJson(summaryPath) : {};
-const campaignKey = basename(campaignDir.replace(/[\\/]+$/, ''));
 // מפתח המודעה ביומן → מילה שמופיעה בשם המודעה ב-Meta (analytics/ads-map.json בתיקיית הקמפיין).
 // הערך הוא מחרוזת (המילה), או מ-1.11 {match, label}: label הוא השם בדף. מפתח שמתחיל ב-"_" הוא הערה.
 // מפתח אחד יכול להתאים לכמה מודעות ב-Meta (למשל "single" = בודדת עם טקסט + בודדת נקייה), והן מסוכמות.
 const mapRaw = readJson(join(campaignDir, 'analytics', 'ads-map.json'));
+// שם הקמפיין ביומן (השדה campaign): שם התיקייה, או "_campaign_key" מ-ads-map.json.
+// 16.12.2026: התיקייה של "פרויקט מוכן לצילום" היא ready-to-shoot-whatsapp/leads, והמפתח ביומן הוא ready-to-shoot-whatsapp.
+const campaignKey = String(mapRaw._campaign_key || basename(campaignDir.replace(/[\\/]+$/, '')));
 const adsMap = Object.entries(mapRaw)
   .filter(([key]) => !key.startsWith('_'))
   .map(([key, v]) => (typeof v === 'string' ? { key, match: v, label: null } : { key, match: String(v.match), label: v.label || null }));
@@ -184,6 +186,8 @@ const status = [{
   cost_per_link_click_ils: num(t.cost_per_link_click_ils),
   link_to_conversation_pct: num(t.link_to_conversation_pct),
   meta_conversations: Number(t.conversations) || 0,
+  // 16.12.2026 (עדי: "כן, לעדכן"): תוויות Lead שאלעד סימן בוואטסאפ ביזנס, לפי Meta. מזה Meta לומדת בקמפיין הלידים. הספירה הקובעת נשארת היומן.
+  meta_leads: Number(t.leads) || 0,
   log_conversations: log.length,
   private_conversations: log.filter(isPrivate).length,
   relevant: totalRel,

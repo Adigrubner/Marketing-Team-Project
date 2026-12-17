@@ -1047,3 +1047,67 @@ test('החלפת תמונות: הבלם האחרון מאפשר לשלוח רק 
   assert.throws(() => assertCreativeOnlySwap({ creative: { creative_id: '2', name: 'y' } }, 'x'));
   assert.throws(() => assertCreativeOnlySwap(buildAdCreativeSwap(null), 'x'));
 });
+
+// --- לידים דרך הודעות בוואטסאפ (optimize_for: "leads") - 16.12.2026 ---
+import { whatsappOptimizationOf, isLeadsPlan, WHATSAPP_OPTIMIZATIONS } from './meta-build.js';
+
+const leadsPlan = () => {
+  const p = placementPlan();
+  p.placements = PL;
+  p.optimize_for = 'leads';
+  return p;
+};
+
+test('לידים: בלי optimize_for - שיחות, בדיוק כמו קודם', () => {
+  const all = buildAll(placementPlan(), { env, safety, ids: fakeIds });
+  assert.equal(all.campaign.objective, 'OUTCOME_ENGAGEMENT');
+  assert.equal(all.adSet.optimization_goal, 'CONVERSATIONS');
+  assert.equal(whatsappOptimizationOf(placementPlan()), WHATSAPP_OPTIMIZATIONS.conversations);
+  assert.equal(isLeadsPlan(placementPlan()), false);
+});
+
+test('לידים: קמפיין OUTCOME_LEADS, קבוצה לוואטסאפ עם LEAD_GENERATION, הכל PAUSED ועם התקרה', () => {
+  const p = leadsPlan();
+  assert.deepEqual(v(p), []);
+  assert.ok(isLeadsPlan(p));
+  const all = buildAll(p, { env, safety, ids: fakeIds });
+  assert.equal(all.campaign.objective, 'OUTCOME_LEADS');
+  assert.equal(all.campaign.status, 'PAUSED');
+  assert.equal(all.adSet.optimization_goal, 'LEAD_GENERATION');
+  assert.equal(all.adSet.destination_type, 'WHATSAPP');
+  assert.equal(all.adSet.promoted_object.page_id, '111');
+  assert.equal(all.adSet.status, 'PAUSED');
+  assert.equal(all.adSet.daily_budget, 5000);
+  // הקריאייטיב זהה לקמפיין שיחות - אותו כפתור, אותה ברכה ואותה הודעה מוכנה
+  const conv = buildAll(placementPlan(), { env, safety, ids: fakeIds });
+  assert.deepEqual(all.ads.map((a) => a.creative), conv.ads.map((a) => a.creative));
+  const big = leadsPlan(); big.daily_budget_ils = 500;
+  assert.ok(v(big).some((e) => e.includes('תקרת')));
+});
+
+test('לידים: optimize_for לא מוכר, objective לא תואם, או בקידום חשיפה - שגיאה', () => {
+  const a = leadsPlan(); a.optimize_for = 'sales';
+  assert.ok(v(a).some((e) => e.includes('optimize_for')));
+  const b = leadsPlan(); b.objective = 'OUTCOME_ENGAGEMENT';
+  assert.ok(v(b).some((e) => e.includes('OUTCOME_LEADS')));
+  const c = placementPlan(); c.objective = 'OUTCOME_LEADS';
+  assert.ok(v(c).some((e) => e.includes('OUTCOME_ENGAGEMENT')));
+});
+
+test('לידים: קבוצה בקמפיין קיים - הקמפיין חייב להיות OUTCOME_LEADS', () => {
+  const p = leadsPlan(); p.add_to_campaign = { campaign_id: '120254957888520745' };
+  assert.deepEqual(v(p), []);
+  assert.equal(judgeExistingCampaign(campMeta(), p, { accountId: '999' }).problems.length, 1, 'קמפיין מעורבות - נחסם');
+  assert.deepEqual(judgeExistingCampaign(campMeta({ objective: 'OUTCOME_LEADS' }), p, { accountId: '999' }).problems, []);
+});
+
+test('לידים: הוספת מודעות לקבוצה קיימת - הקבוצה צריכה להתאים לתוכנית (לידים או שיחות)', () => {
+  const p = addPlan(); p.optimize_for = 'leads';
+  assert.deepEqual(v(p), []);
+  assert.equal(judgeExistingAdSet(adSetMeta(), p, { accountId: '999' }).problems.length, 1, 'קבוצת שיחות - נחסם');
+  assert.deepEqual(judgeExistingAdSet(adSetMeta({ optimization_goal: 'LEAD_GENERATION' }), p, { accountId: '999' }).problems, []);
+  const conv = judgeExistingAdSet(adSetMeta({ optimization_goal: 'LEAD_GENERATION' }), addPlan(), { accountId: '999' });
+  assert.equal(conv.problems.length, 1, 'תוכנית שיחות לקבוצת לידים - נחסם');
+  assert.ok(conv.problems[0].includes('optimize_for'));
+});
+
