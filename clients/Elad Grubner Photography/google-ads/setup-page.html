@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הקמת קמפיין גוגל</title>
+<meta name="claude:search" content="רשימת צעדים בעברית להקמת קמפיין חיפוש בגוגל אדס לשבוע בדיקת תנועה של צלם אדריכלות ועיצוב פנים. כל צעד מסומן ב-וי, ויש כפתורי העתקה למילות מפתח, מילים חסומות, כותרות ותיאורים למודעה. עיצוב שקט בגווני פחם, קרם וברונזה עם פס התקדמות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#171513);--ink:light-dark(#2a2a2a,#eee8e0);--mute:light-dark(#6b655d,#a9a196);
+--cream:light-dark(#f2eee8,#24201c);--line:light-dark(#ddd6cc,#3a342d);--br:light-dark(#7b5a2e,#c99b5f);--card:light-dark(#ffffff,#1d1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:980px;margin-inline:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:300;margin:0 0 16px}
+h1 b{font-weight:700}
+h2{font-size:clamp(22px,2.8vw,28px);line-height:1.15;font-weight:500;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+.small{font-size:14px;color:var(--mute)}
+.who{font-size:15px;color:var(--br);font-weight:500;margin-bottom:12px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:24px 0 8px;border-top:3px solid var(--ink)}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs div{padding:14px 0 6px;padding-inline-end:12px}
+.figs b{display:block;font-size:clamp(28px,4vw,40px);font-weight:300;line-height:1.1;color:var(--br)}
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:12px max(5vw,16px)}
+.bar .in{display:flex;gap:14px;align-items:center}
+.track{flex:1;height:8px;background:color-mix(in srgb,var(--bg) 25%,transparent);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--br)}
+.bar span{font-size:15px;white-space:nowrap}
+.cream{background:var(--cream)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px);margin-bottom:18px}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:14px;flex-wrap:wrap}
+.num{font-size:34px;font-weight:300;line-height:1;color:var(--br)}
+.tag{font-size:14px;border:1px solid var(--br);color:var(--br);border-radius:999px;padding:2px 12px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-top:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;cursor:pointer;min-height:44px}
+ul.chk input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--br)}
+ul.chk input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--br)}
+ul.chk input:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+.en{direction:ltr;unicode-bidi:isolate;font-weight:500;background:var(--cream);border-radius:5px;padding:0 6px;white-space:nowrap}
+.copy{margin:14px 0 4px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copy .top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--cream);padding:8px 12px}
+.copy .top b{font-weight:500;font-size:15px}
+.copy pre{margin:0;padding:12px 14px;font:16px/1.7 Heebo,Arial,sans-serif;white-space:pre-wrap;max-height:300px;overflow:auto}
+button{font:inherit;font-size:15px;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+button.ok{background:var(--br)}
+.warn{border-inline-start:3px solid var(--br);padding-inline-start:14px;margin:14px 0 0}
+.end{background:var(--ink);color:var(--bg)}
+.end h2{margin-bottom:14px}
+.end ol{margin:0;padding-inline-start:22px;max-width:760px}
+.end li{margin-bottom:10px}
+.end .small{color:light-dark(#cfc8be,#5d564e)}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="in">
+  <div class="who">גוגל ממומן לאלעד · שבוע בדיקת תנועה</div>
+  <h1>הקמת קמפיין החיפוש: <b>צעד אחרי צעד</b></h1>
+  <p>המטרה: לגלות בשבוע אחד כמה אנשים באמת מחפשים "צלם אדריכלות" ו"צלם עיצוב פנים", ובכמה עולה קליק. כל צעד מסמנים ב-וי, והסימון נשמר בדפדפן הזה.</p>
+  <div class="figs">
+   <div><b>7 ימים</b>זמן הבדיקה</div>
+   <div><b>2 קבוצות</b>אדריכלות · עיצוב פנים</div>
+   <div><b>30 ₪</b>תקציב ליום</div>
+   <div><b>~210 ₪</b>צפי הוצאה לשבוע</div>
+  </div>
+  <p class="small">ההוראות לפי הממשק של גוגל אדס באנגלית (השמות מופיעים <span class="en">כך</span>). אם הממשק בעברית, השמות מתורגמים. גוגל משנה מסכים מדי פעם, ולכן ייתכן שמשהו יופיע במקום קצת אחר.</p>
+ </div>
+</header>
+
+<div class="bar" aria-live="polite"><div class="in"><span id="cnt">0 מתוך 0</span><div class="track"><i id="prog"></i></div><button id="reset" type="button">לאפס סימונים</button></div></div>
+
+<main class="band cream">
+ <div class="in" id="steps"></div>
+</main>
+
+<section class="band end">
+ <div class="in">
+  <h2>אחרי 7 ימים: מה שולחים לי</h2>
+  <ol>
+   <li>מהקמפיין, בעמודות: <span class="en">Impressions</span> (הצגות), <span class="en">Clicks</span> (קליקים), <span class="en">Avg. CPC</span> (מחיר ממוצע לקליק) ו-<span class="en">Search impr. share</span> (באיזה אחוז מהחיפושים הופענו).</li>
+   <li>צילום מסך של <span class="en">Insights and reports › Search terms</span>: מה אנשים חיפשו בפועל.</li>
+   <li>כמה פניות הגיעו בוואטסאפ מגוגל, אם הגיעו.</li>
+  </ol>
+  <p style="margin-top:18px">מזה נחשב כמה חיפושים יש באמת. <b>פחות מ-100 הצגות בשבוע:</b> מרחיבים פעם אחת, ואם לא עוזר - עוצרים. <b>100 ומעלה:</b> ממשיכים לשלב הבא, עם מעקב לחיצות על וואטסאפ וספירת שיחות ב-CRM.</p>
+  <p class="small">בלם החירום שיש לנו במטא לא קיים בגוגל. אני לא יוצרת ולא משנה כלום בחשבון. פרטי אשראי, סיסמאות וקודי אימות מזינים רק אלעד או עדי.</p>
+ </div>
+</section>
+
+<script>
+{
+const KW1='"צלם אדריכלות"\n"צילום אדריכלות"\n"צלם אדריכלי"\n"צילום אדריכלי"';
+const KW2='"צלם עיצוב פנים"\n"צילום עיצוב פנים"\n"צלם למעצבות פנים"\n"צלם למעצבי פנים"';
+const SHARED=['צלם אדריכלות ועיצוב פנים','אלעד גרובנר, צלם אדריכלות','צילום פרויקטים לתיק העבודות','תמונות ברמת מגזין לפרויקט שלך','צילום סטילס ווידאו לפרויקטים','עורך את כל התמונות','זמני מסירה ברורים','ביום הצילום אני מסדר כל פרט','צילום בכל הארץ','5 שנות ניסיון בצילום פנים','אשמח להודעה בוואטסאפ','גלריה מסודרת שאפשר לשתף'];
+const H1=['צלם אדריכלות','צילום אדריכלות פנים וחוץ'].concat(SHARED).join('\n');
+const H2=['צלם עיצוב פנים','צילום פרויקטים של עיצוב פנים'].concat(SHARED).join('\n');
+const DESC=['צילום פרויקטים גמורים של עיצוב פנים ואדריכלות, ברמת מגזין. לרשתות, לאתר ולתיק העבודות.','ביום הצילום אני מסדר, מזיז ומדייק כל פרט, עד שכל חלל נראה בדיוק כמו שתכננת.','עורך את כל התמונות, לא רק נבחרות, ומוסר בזמן. גלריה מסודרת שאפשר לשתף עם הספקים.','אשמח להודעה שלך בוואטסאפ, ונדבר על הפרויקט שלך.'].join('\n');
+const NEG=['תמונות','תמונה','השראה','רעיונות','פינטרסט','להורדה','חינם','בחינם','סטוק','רקע','טפט','קורס','קורסים','לימודי','ללמוד','סדנה','מדריך','איך לצלם','טיפים','דרושים','דרוש','משרה','משכורת','סטודנט','חתונה','חתונות','בר מצווה','בת מצווה','ניובורן','הריון','משפחה','תדמית','אירועים','מוצרים','אוכל','בוק','מצלמה','עדשה','טלפון','אייפון','לייטרום','פוטושופ','יד שנייה','דירה למכירה','דירות להשכרה','יד2','לפי כתובת','נדלן','נדל"ן','זול'].join('\n');
+const SITE='פרויקטים | https://eladgrubner.co.il/projects/\nתיק עבודות | https://eladgrubner.co.il/#photos\nצילום משרדים ומסחרי | https://eladgrubner.co.il/commercial/\nיצירת קשר | https://eladgrubner.co.il/contact/';
+const CALL='עריכה של כל התמונות\nזמני מסירה ברורים\nצילום בכל הארץ\nסטילס ווידאו\nגלריה מסודרת לשיתוף';
+const e=s=>`<span class="en">${s}</span>`;
+const steps=[
+ {t:'לפני שמתחילים',w:'אלעד',i:[
+  'לבקש ממי שהתקשר לשלוח את ההצעה במייל, ולבדוק שהכתובת מסתיימת ב-google.com. לא נותנים פרטים בטלפון.',
+  'לשמור את קוד המבצע, אם יש כזה במייל.',
+  'לעבוד בחשבון הגוגל של אלעד, במחשב (לא בטלפון).']},
+ {t:'פתיחת החשבון',w:'אלעד',i:[
+  `להיכנס ל-ads.google.com וללחוץ ${e('Start now')}.`,
+  `אם גוגל מציעה ליצור מיד קמפיין "חכם" עם שאלות פשוטות - לחפש למטה את ${e('Switch to Expert Mode')} או ${e('Create an account without a campaign')}.`,
+  `בפרטי החשבון: מדינה ${e('Israel')}, אזור זמן ${e('Jerusalem')}, מטבע ${e('ILS ₪')}. אי אפשר לשנות אותם אחר כך.`,
+  'להזין אמצעי תשלום. אם יש שדה לקוד מבצע, להזין שם את הקוד.']},
+ {t:'הקרדיט',w:'אלעד או עדי',i:[
+  `להיכנס ל-${e('Billing › Promotions')} ולוודא שההצעה מופיעה ומופעלת.`,
+  'לצלם מסך של הדף, עם הסכום והתאריכים.',
+  'לזכור: את הקרדיט צריך להפעיל תוך 14 יום מהמודעה הראשונה. הפעלה לא מחייבת להוציא את הסכום.',
+  'לא לשנות את אמצעי התשלום אחרי ההפעלה, כי זה מבטל את המבצע.']},
+ {t:'יצירת הקמפיין',w:'עדי או אלעד',i:[
+  `ללחוץ ${e('+ New campaign')}, ובמטרה לבחור ${e('Create a campaign without guidance')}.`,
+  `סוג הקמפיין: ${e('Search')}. בכתובת האתר: eladgrubner.co.il.`,
+  'שם הקמפיין: חיפוש בדיקת תנועה.',
+  `אם מופיעה שאלה על מעקב המרות (${e('Conversions')}) - לדלג בינתיים.`]},
+ {t:'הצעת המחיר',w:'',i:[
+  `ב-${e('Bidding')}: לבחור ${e('Clicks')}.`,
+  `לסמן ${e('Set a maximum cost per click bid limit')} ולכתוב 12.`]},
+ {t:'הגדרות הקמפיין',w:'הכי חשוב',i:[
+  `${e('Networks')}: לבטל את הסימון של ${e('Search Partners')} ושל ${e('Display Network')}.`,
+  `${e('Locations')}: ${e('Israel')}.`,
+  `לפתוח ${e('Location options')} ולבחור ${e('Presence')}: אנשים שנמצאים בישראל בפועל.`,
+  `${e('Languages')}: עברית ואנגלית.`,
+  `${e('Audience segments')}: לא לגעת.`,
+  `${e('Broad match')}: כבוי.`,
+  `${e('AI Max for Search')}: כבוי, אם מופיע.`,
+  `${e('Automatically created assets')}: כבוי.`,
+  `${e('Ad schedule')}: לא להגדיר. בשבוע הבדיקה רצים בכל השעות, כדי לספור את כל החיפושים.`,
+  'בלי תאריך סיום. אחרי שבוע מחליטים לפי המספרים.'],
+  warn:'לא להפעיל שום "המלצה" שגוגל מציעה בשלב הזה, גם אם כתוב שהיא תשפר את הביצועים.'},
+ {t:'קבוצה 1: צלם אדריכלות',w:'',i:[
+  'שם הקבוצה: צלם אדריכלות.',
+  'להדביק את מילות המפתח כמו שהן, עם המירכאות. המירכאות אומרות לגוגל להציג את המודעה רק לחיפושים שמכילים את הביטוי.',
+  `במודעה, בשדה ${e('Final URL')}: ${e('https://eladgrubner.co.il/')}`,
+  'להדביק את הכותרות, כל שורה בשדה משלה, ואת התיאורים. לא לנעוץ (pin) שום כותרת.'],
+  c:[['מילות מפתח',KW1],['כותרות (14, עד 30 תווים כל אחת)',H1],['תיאורים (4, עד 90 תווים)',DESC]]},
+ {t:'קבוצה 2: צלם עיצוב פנים',w:'',i:[
+  `ללחוץ ${e('New ad group')}. שם הקבוצה: צלם עיצוב פנים.`,
+  'אותו דבר: מילות מפתח עם מירכאות, אותה כתובת, הכותרות והתיאורים.'],
+  c:[['מילות מפתח',KW2],['כותרות',H2],['תיאורים',DESC]]},
+ {t:'תוספות למודעה',w:'',i:[
+  `${e('Sitelinks')}: ארבעה קישורים. בכל שורה: הטקסט, ואחריו הכתובת.`,
+  `${e('Callouts')}: חמש שורות קצרות.`,
+  `${e('Calls')}: הטלפון של אלעד, 052-297-0022.`,
+  `אם יש אפשרות לחבר את פרופיל העסק בגוגל (${e('Business profile')}) - לחבר.`],
+  c:[['קישורים',SITE],['שורות קצרות',CALL]]},
+ {t:'תקציב ופרסום',w:'',i:[
+  `${e('Budget')}: 30 ₪ ליום (עדי, 17.12, במקום 50). גוגל רשאית להגיע עד פי 2 ביום מסוים, אבל לא יותר מ-30 כפול 30.4 בחודש.`,
+  `לעבור על הסיכום וללחוץ ${e('Publish campaign')}. בדיקת המודעה אצל גוגל לוקחת עד יום עסקים.`]},
+ {t:'מילים חסומות - מיד אחרי הפרסום',w:'לא לדלג',i:[
+  `בקמפיין: ${e('Keywords › Negative keywords')}, ללחוץ על הפלוס, לבחור את הקמפיין כולו ולהדביק את הרשימה.`,
+  'החיפושים שמכילים אחת מהמילים האלה לא יציגו את המודעה.'],
+  c:[['מילים חסומות',NEG]]},
+ {t:'במהלך השבוע',w:'כל יום',i:[
+  'כל פנייה חדשה בוואטסאפ: לשאול איך הגיעה. אם מגוגל, לרשום ב-CRM עם המקור "google".',
+  `ביום השני והרביעי: להציץ ב-${e('Search terms')} ולהעביר לי חיפושים לא רלוונטיים, כדי להוסיף אותם למילים החסומות.`,
+  'לא לשנות הגדרות באמצע השבוע, כדי שהמספרים יהיו נקיים.']}
+];
+const K='gads-setup-v1';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+document.getElementById('steps').innerHTML=steps.map((s,n)=>`<article class="step" id="s${n+1}"><header><span class="num">${n+1}</span><h2>${s.t}</h2>${s.w?`<span class="tag">${s.w}</span>`:''}</header><ul class="chk">${s.i.map((x,j)=>`<li><label><input type="checkbox" id="c${n}-${j}"><span>${x}</span></label></li>`).join('')}</ul>${(s.c||[]).map(([h,v],j)=>`<div class="copy"><div class="top"><b>${h}</b><button type="button" data-k="${n}-${j}">העתקה</button></div><pre id="p${n}-${j}">${esc(v)}</pre></div>`).join('')}${s.warn?`<p class="warn">${s.warn}</p>`:''}</article>`).join('');
+const boxes=[...document.querySelectorAll('ul.chk input')];
+const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById('cnt').textContent=`${d} מתוך ${boxes.length}`;document.getElementById('prog').style.width=(d/boxes.length*100)+'%'};
+boxes.forEach(b=>{b.checked=!!st[b.id];b.addEventListener('change',()=>{st[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(_){}upd()})});
+upd();
+document.getElementById('reset').addEventListener('click',()=>{st={};boxes.forEach(b=>b.checked=false);try{localStorage.removeItem(K)}catch(_){}upd()});
+document.querySelectorAll('button[data-k]').forEach(btn=>btn.addEventListener('click',async()=>{const pre=document.getElementById('p'+btn.dataset.k);let ok=false;try{await navigator.clipboard.writeText(pre.textContent);ok=true}catch(_){const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}btn.textContent=ok?'הועתק':'מסומן - להעתיק ידנית';btn.classList.toggle('ok',ok);setTimeout(()=>{btn.textContent='העתקה';btn.classList.remove('ok')},2200)}));
+}
+</script>
+</body>
+</html>

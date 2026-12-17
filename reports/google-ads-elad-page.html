@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גוגל ממומן לאלעד</title>
+<meta name="claude:search" content="דף סיכום בעברית על ניסיון לפרסם בגוגל אדס לצלם עיצוב פנים ואדריכלות. מסביר איך עובד קרדיט למפרסם חדש, כמה מחפשים, כמה צפויה לעלות פנייה, ותוכנית בדיקה בשלבים עם כלל עצירה. עיצוב שקט בגווני פחם, קרם וברונזה, עם הדמיה של תוצאות חיפוש.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#171513);--ink:light-dark(#2a2a2a,#eee8e0);--mute:light-dark(#6b655d,#a9a196);
+--cream:light-dark(#f2eee8,#24201c);--line:light-dark(#ddd6cc,#3a342d);--br:light-dark(#7b5a2e,#c99b5f);--card:light-dark(#ffffff,#1d1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+.cream{background:var(--cream)}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:300;margin:0 0 20px}
+h1 b{font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:500;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch}
+.lead{font-size:19px}
+.small{font-size:14px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.who{font-size:15px;color:var(--br);font-weight:500;margin-bottom:14px}
+.verdict{border-inline-start:3px solid var(--br);padding-inline-start:16px;margin-top:22px}
+/* search mock */
+.serp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.q{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:18px}
+.q svg{flex:none}
+.tag{display:inline-block;font-size:14px;color:var(--mute);margin:16px 0 6px}
+.noads{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-radius:10px;padding:12px 14px;font-weight:500}
+.noads span:last-child{font-size:28px;font-weight:700;color:var(--br)}
+.map{list-style:none;margin:0;padding:0}
+.map li{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.map li:last-child{border:1px dashed var(--br);border-radius:10px;padding:11px 12px;margin-top:10px;color:var(--br);font-weight:500}
+.stars{color:var(--mute);font-size:15px;white-space:nowrap}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{border-color:var(--br);outline:none}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:26px 0 18px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:18px;border-top:3px solid var(--ink);background:var(--card)}
+.step:nth-child(4){border-top-color:var(--br)}
+.step .n{font-size:30px;font-weight:300;line-height:1}
+.step .t{font-size:14px;color:var(--mute);margin:6px 0 8px}
+.step:nth-child(4) .n{color:var(--br)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0}
+@media(max-width:760px){.figs{grid-template-columns:minmax(0,1fr)}}
+.fig .v{font-size:clamp(38px,5vw,52px);font-weight:300;line-height:1;color:var(--br)}
+.fig .l{margin-top:8px}
+/* bars */
+.bars{margin:22px 0 10px;max-width:880px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;align-items:center;margin-bottom:16px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.track{position:relative;height:34px;background:var(--cream);border-radius:6px}
+.fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-inline:10px;color:var(--bg);font-weight:500;font-size:15px;white-space:nowrap}
+.fill.short{background:var(--br)}
+.meta{position:absolute;inset-block:-6px;inset-inline-start:8%;border-inline-start:2px dashed var(--br)}
+.lbl b{display:block}
+.lbl span{font-size:14px;color:var(--mute)}
+/* gates */
+.gates{display:grid;gap:14px;margin-top:22px}
+.gate{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+@media(max-width:760px){.gate{grid-template-columns:minmax(0,1fr);gap:8px}}
+.gate .when{font-weight:700;color:var(--br)}
+.gate .go b,.gate .stop b{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.clean{margin:0;padding-inline-start:20px}
+ul.clean li{margin-bottom:8px}
+.ask{background:var(--ink);color:var(--bg)}
+.ask h2{color:var(--bg)}
+.ask ol{margin:0;padding-inline-start:22px;max-width:760px}
+.ask li{margin-bottom:14px;font-size:18px}
+.ask .small{color:light-dark(#cfc8be,#5d564e)}
+@media(prefers-reduced-motion:no-preference){.nav a{transition:border-color .15s}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <div class="who">סיכום בדיקה לאלעד · 17.12.2026</div>
+   <h1>גוגל ממומן: <b>קודם בודקים, אחר כך משלמים</b></h1>
+   <p class="lead">כמעט אף אחד לא מחפש בגוגל "צלם עיצוב פנים". מעצבות מוצאות צלם דרך קרדיטים אצל קולגות, המלצות ואינסטגרם, ובגוגל הן בעיקר בודקות את השם של מי שכבר המליצו להן עליו.</p>
+   <div class="verdict">
+    <p><b>ההמלצה:</b> לפתוח חשבון בעצמך, לבדוק בחינם כמה באמת מחפשים ובכמה עולה קליק, ורק אם המספרים מספיקים - ניסוי קטן של קמפיין חיפוש אחד. אם לא, לוותר על הקרדיט ולהשקיע בביקורות בפרופיל העסק בגוגל.</p>
+   </div>
+   <nav class="nav" aria-label="ניווט בדף">
+    <a href="#credit">איך עובד הקרדיט</a>
+    <a href="#demand">כמה מחפשים</a>
+    <a href="#cost">כמה תעלה פנייה</a>
+    <a href="#plan">תוכנית הבדיקה</a>
+    <a href="#reviews">מה בטוח משתלם</a>
+    <a href="#you">מה צריך ממך</a>
+   </nav>
+  </div>
+  <figure class="serp" style="margin:0" aria-label="מה רואים היום בחיפוש צלם עיצוב פנים">
+   <div class="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>צלם עיצוב פנים</div>
+   <div class="tag">מודעות ממומנות בראש הדף</div>
+   <div class="noads"><span>אף צלם לא מפרסם</span><span>0</span></div>
+   <div class="tag">שלוש התוצאות שליד המפה</div>
+   <ul class="map">
+    <li><span>רותם פריפר</span><span class="stars">58 ביקורות</span></li>
+    <li><span>תומר שלנגר</span><span class="stars">42 ביקורות</span></li>
+    <li><span>הדר דולן</span><span class="stars">22 ביקורות</span></li>
+    <li><span>אלעד גרובנר</span><span>לא מופיע</span></li>
+   </ul>
+   <figcaption class="small" style="margin-top:12px">מה ראינו בחיפוש מחולון, דצמבר 2026, בחיפושים "צלם עיצוב פנים" ו"צלם אדריכלות".</figcaption>
+  </figure>
+ </div>
+</header>
+
+<section class="band cream" id="credit">
+ <div class="in">
+  <h2>הקרדיט הוא "שקל מול שקל", לא מתנה</h2>
+  <p>לפי תנאי המבצע למפרסמים חדשים בישראל, קודם משלמים מהכיס על פרסום, ורק אחר כך גוגל מחזירה סכום זהה לשימוש. בסך הכל: <b>1,500 ₪ מהכיס תמורת 3,000 ₪ פרסום</b>, לאורך 4-5 חודשים.</p>
+  <div class="steps">
+   <div class="step"><div class="n">1,500 ₪</div><div class="t">עד 60 יום · מהכיס</div>מוציאים את הסכום על מודעות בפועל. מיסים לא נספרים, ותשלום מראש לא מספיק.</div>
+   <div class="step"><div class="n">35-42 יום</div><div class="t">המתנה</div>גוגל בודקת שהחשבון חדש ומכניסה את הקרדיט. אפשר להשהות בינתיים.</div>
+   <div class="step"><div class="n">1,500 ₪</div><div class="t">עד 60 יום · קרדיט</div>הקרדיט משמש רק למודעות, ופג 60 יום אחרי שנכנס.</div>
+   <div class="step"><div class="n">בלי הודעה</div><div class="t">אחרי הקרדיט</div>כשהקרדיט נגמר המודעות ממשיכות לרוץ, והכרטיס מחויב.</div>
+  </div>
+  <p class="small">הקרדיט רק למי שמעולם לא פרסם בגוגל אדס. שינוי של אמצעי התשלום באמצע מבטל אותו. את השובר צריך להפעיל תוך 14 יום מהמודעה הראשונה. התנאים המדויקים מופיעים בתוך החשבון, בדף "מבצעים", ושם בודקים לפני שמוציאים שקל.</p>
+ </div>
+</section>
+
+<section class="band" id="demand">
+ <div class="in">
+  <h2>הבעיה היא לא הכסף, אלא כמה אנשים מחפשים</h2>
+  <div class="figs">
+   <div class="fig"><div class="v">0</div><div class="l">הציון של כל המילים שלך בגוגל טרנדס בישראל, 5 שנים אחורה. כלומר, מתחת לסף שהכלי בכלל מודד.</div></div>
+   <div class="fig"><div class="v">כמה מאות</div><div class="l">חיפושים בחודש לכל היותר, לכל מילות "צלם אדריכלות" ו"צלם עיצוב פנים" יחד. זו הערכה, לא מדידה.</div></div>
+   <div class="fig"><div class="v">~160 ₪</div><div class="l">כמה אפשר להוציא בחודש על המילים הנכונות, בחישוב משוער. ייתכן שאי אפשר בכלל להוציא 1,500 ₪ בחודשיים בלי להתפזר.</div></div>
+  </div>
+  <p>מי שמקליד "צלם עיצוב פנים" הוא כנראה מעצבת חדשה, בעל דירה, איש נדל"ן או סטודנט, ופחות מעצבת ותיקה. מילים כמו "צילום דירות" ו"צלם נדל"ן" מביאות שוק אחר לגמרי: צילום דירה למכירה עולה 600-1,800 ₪, פחות מיום צילום אצלך. אותן משאירים בחוץ.</p>
+  <p class="small">המספרים כאן משוערים: הכלים של גוגל חסמו את הבדיקה האוטומטית. המספרים האמיתיים יופיעו בחינם בתוך החשבון שלך, בכלי "מתכנן מילות המפתח".</p>
+ </div>
+</section>
+
+<section class="band cream" id="cost">
+ <div class="in">
+  <h2>בלי הקרדיט, פנייה מגוגל צפויה לעלות פי 2 עד פי 6 ממטא</h2>
+  <p>במטא היעד שלנו הוא עד 40 ₪ לשיחת וואטסאפ רלוונטית (הקו המקווקו). כך זה יכול להיראות בגוגל, לפי שלושה תרחישים של מחיר לקליק וכמה מהלוחצים פונים:</p>
+  <div class="bars" id="bars"></div>
+  <p class="small">עם הקרדיט כל מספר יורד בחצי, ולכן הניסוי עצמו סביר. אבל ההחלטה אם להמשיך אחריו צריכה להיות לפי המחיר המלא. "פנייה" כאן היא לחיצה על כפתור הוואטסאפ, ולא כל לחיצה הופכת לשיחה. אין נתוני מחיר ישראליים לתחום, אלה הערכות לפי נתונים מארה"ב.</p>
+ </div>
+</section>
+
+<section class="band" id="plan">
+ <div class="in">
+  <h2>אם מנסים: קמפיין חיפוש אחד, וארבע נקודות החלטה</h2>
+  <p>מודעת טקסט שמופיעה רק כשמישהו מחפש את המילים שבחרנו, בשעות העבודה, בלי באנרים ובלי האוטומציות שגוגל דוחפת. ההחלטה אם להמשיך היא לפי מה שקורה בפועל, לא לפי תאריך.</p>
+  <div class="gates" id="gates"></div>
+ </div>
+</section>
+
+<section class="band cream" id="reviews">
+ <div class="in two">
+  <div>
+   <h2>מה בטוח משתלם בגוגל: ביקורות</h2>
+   <p>הצלמים שמופיעים ליד המפה לא משלמים על מודעות. הם מנצחים בעזרת עשרות ביקורות. יש לך כבר פרופיל עסק בגוגל עם פוסט בכל שבוע, אבל הוא לא מופיע שם.</p>
+   <p>זה חשוב דווקא למעצבות ששמעו עליך: הן מחפשות את השם שלך בגוגל ורואות כמה מעצבות כתבו עליך. מודעה לא עוזרת ברגע הזה, ביקורות כן.</p>
+  </div>
+  <div>
+   <h3>מה עושים</h3>
+   <ul class="clean">
+    <li>מבקשים מכל מעצבת מרוצה ביקורת כתובה, שמזכירה "צילום עיצוב פנים" או "צילום אדריכלות".</li>
+    <li>מוסיפים בפרופיל את השירותים "צילום אדריכלות" ו"צילום פנים".</li>
+    <li>יעד ראשון: כ-15-20 ביקורות של מעצבות (הערכה שלנו, לא נתון).</li>
+    <li>מחברים את האתר לכלי החינמי של גוגל שמראה באילו חיפושים הוא מופיע. בבדיקה שלנו האתר לא הופיע בעמוד הראשון, וזה עוד צריך אימות.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band ask" id="you">
+ <div class="in">
+  <h2>מה צריך ממך לפני שמחליטים</h2>
+  <ol>
+   <li><b>פרסמת פעם בגוגל?</b> גם לחיצה על "קידום" בפרופיל העסק נחשבת. אם כן, ייתכן שהקרדיט לא יינתן.</li>
+   <li><b>מי התקשר?</b> לבקש ממנו מייל. מייל אמיתי מגיע מכתובת שמסתיימת ב-google.com. לא נותנים בטלפון פרטי אשראי, סיסמה או גישה למחשב.</li>
+   <li><b>פותחים את החשבון לבד</b>, לא דרך מי שהתקשר, ובודקים שההצעה מופיעה בדף "מבצעים" בתוך החשבון.</li>
+   <li><b>גם נציג אמיתי הוא איש מכירות.</b> אם הוא ממליץ על Performance Max, על קמפיין "חכם" או על מילים רחבות, התשובה היא "לא בשלב הזה".</li>
+  </ol>
+  <p class="small" style="margin-top:20px">את כל ההגדרות, רשימת מילות המפתח והמילים שחוסמים, עדי ואני נכין אם מחליטים לנסות.</p>
+ </div>
+</section>
+
+<script>
+{
+const rows=[
+ {n:'אופטימי',d:'4 ₪ לקליק · 10% פונים',v:40},
+ {n:'סביר',d:'8 ₪ לקליק · 6% פונים',v:133},
+ {n:'פסימי',d:'15 ₪ לקליק · 3% פונים',v:500}
+];
+const max=500;
+document.getElementById('bars').innerHTML=rows.map(r=>`<div class="row"><div class="lbl"><b>${r.n}</b><span>${r.d}</span></div><div class="track"><div class="fill${r.v<=40?' short':''}" style="width:${Math.max(r.v/max*100,13)}%">${r.v} ₪</div><div class="meta" title="היעד במטא: 40 ₪"></div></div></div>`).join('')+`<div class="row"><div></div><div class="small">הקו המקווקו: היעד במטא, 40 ₪ לשיחה</div></div>`;
+const gates=[
+ {w:'לפני הכל',c:'בודקים במתכנן מילות המפתח כמה מחפשים ובכמה עולה קליק. זה בחינם, בלי להפעיל מודעה.',g:'אם המילים הנכונות יכולות לספוג כ-750 ₪ בחודש - ממשיכים.',s:'אם לא - בוחרים הצעה קטנה יותר, או מוותרים.'},
+ {w:'אחרי שבוע',c:'כמה פעמים המודעה הוצגה, ומה אנשים חיפשו בפועל.',g:'חוסמים מילים לא רלוונטיות וממשיכים.',s:'פחות מ-100 הצגות בשבוע: מרחיבים פעם אחת, ואם לא עוזר - עוצרים.'},
+ {w:'3-4 שבועות',c:'לחיצות על וואטסאפ, ושיחות רלוונטיות שנרשמו ב-CRM.',g:'לפחות שיחה רלוונטית אחת עם מעצבת - ממשיכים עד סוף הקרדיט.',s:'0-1 לחיצות: עוצרים ובודקים את הדף ואת המעקב.'},
+ {w:'סוף הקרדיט + 3 שבועות',c:'כמה עלתה שיחה רלוונטית במחיר מלא, ומה איכות הפניות. שלושה שבועות, כי אצלך סגירה לוקחת זמן.',g:'1-2 פניות רציניות של מעצבות או יותר, בעד כ-80 ₪ לשיחה - ממשיכים מהכיס.',s:'אחרת - מכבים, ומשקיעים בביקורות ובאתר.'}
+];
+document.getElementById('gates').innerHTML=gates.map(x=>`<div class="gate"><div><div class="when">${x.w}</div><div>${x.c}</div></div><div class="go"><b>אם כן</b>${x.g}</div><div class="stop"><b>אם לא</b>${x.s}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
