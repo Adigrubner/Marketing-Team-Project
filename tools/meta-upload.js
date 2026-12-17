@@ -39,6 +39,13 @@
 //   לפני ההחלפה הכלי בודק מול Meta (קריאה בלבד): המודעה בחשבון ובקבוצה שבתוכנית, מושהית, ועם 0 חשיפות. אחרי ההחלפה -
 //   קורא אותה שוב ומוודא שהיא עדיין מושהית ועם הקריאייטיב החדש. מודעה שכבר רצה - לא מחליפים (מוסיפים מודעה חדשה).
 //   דוגמה: clients/_template/campaigns/plan.replace-images.example.json
+// לידים דרך הודעות בוואטסאפ (מ-16.12.2026, עדי 14.12): "optimize_for": "leads" בתוכנית וואטסאפ - קמפיין OUTCOME_LEADS,
+//   יעד WHATSAPP, אופטימיזציה LEAD_GENERATION ("Maximize number of leads"), במקום שיחות. כל השאר (קריאייטיב, ברכה, הודעה
+//   מוכנה, תקרה, PAUSED) זהה. Meta פותחת את זה רק לחשבון עם מספיק תוויות Lead. בקמפיין חדש ההכרעה רק ב---confirm (ראו למטה).
+//   בקבוצה בקמפיין לידים קיים (add_to_campaign) --check כן בודק אותה מול Meta.
+//   דוגמה: clients/_template/campaigns/plan.whatsapp.leads.example.json
+// ⚠️ בקמפיין חדש --check לא בודק את הקבוצה (Meta צריכה קמפיין קיים). נוסה 16.12.2026: campaign_spec עם validate_only
+//   מחזיר "An unexpected error has occurred" (code 2) גם לקבוצה של שיחות שעובדת - לכן זה לא בכלי.
 
 // שימוש:
 //   node tools/meta-upload.js clients/<לקוח>/campaigns/<קמפיין>            ← dry-run: מה ייווצר (בלי אינטרנט)
@@ -61,6 +68,7 @@ import {
   isExistingPostAd, EXISTING_POST_PLATFORMS, judgeAccountBudget, hasPlacementImages, placementImagesOf,
   promoteGoalOf, isPromoteGoalPlan, frequencyCapOf, isAddToAdSetPlan, judgeExistingAdSet, isAddToCampaignPlan, judgeExistingCampaign,
   isReplaceAd, hasReplaceAds, judgeReplaceAd, assertCreativeOnlySwap,
+  whatsappOptimizationOf, isLeadsPlan,
 } from './lib/meta-build.js';
 
 const args = process.argv.slice(2);
@@ -156,7 +164,12 @@ if (isMultiAdPlan(plan)) {
       info('שימו לב:       ב"מעורבות בפוסט" Meta סופרת גם קליקים על הפוסט, לא רק לייקים, תגובות, שמירות ושיתופים. בדוח בודקים את האינטראקציות');
     }
   } else {
-    info(`מטרה:          שיחות בוואטסאפ (OUTCOME_ENGAGEMENT)`);
+    const wa = whatsappOptimizationOf(plan);
+    info(`מטרה:          ${wa.he}`);
+    info(`מטרה ב-Meta:   ${wa.meta}`);
+    if (isLeadsPlan(plan)) {
+      info('שימו לב:       Meta לומדת מהשיחות שסומנו Lead בוואטסאפ ביזנס, ופותחת את זה רק לחשבון עם מספיק תוויות (בערך 10 ב-30 יום). בקמפיין חדש --check לא יכול לבדוק את זה - רק היצירה');
+    }
   }
   info(`איפה:          ${Object.entries(pl).map(([k, v]) => `${k}: ${v.join(', ')}`).join(' · ')}`);
   info(`סיום:          ${plan.end_date ? `${plan.end_date} (${endTimeOf(plan.end_date)})` : 'בלי תאריך סיום - רץ עד שמכבים ידנית'}`);
@@ -556,6 +569,10 @@ async function runCheck(hashOf, audienceFailures = 0) {
     (isPromoteGoalPlan(plan)
       ? ` ב${promoteGoalOf(plan).he} זה כולל את האופטימיזציה (${promoteGoalOf(plan).optimization_goal})` +
         `${frequencyCapOf(plan) ? ' ואת הגבלת התדירות' : ''} - עוד לא אומתו ביצירה אמיתית, אז ב---confirm הראשון עוקבים אחרי הפלט.`
+      : '') +
+    (isLeadsPlan(plan)
+      ? ` 🛑 בלידים זה אומר שהשאלה העיקרית - האם Meta מאפשרת לחשבון את האופטימיזציה ${whatsappOptimizationOf(plan).optimization_goal} בוואטסאפ - ` +
+        'לא נבדקה. היא תוכרע רק ב---confirm: הקמפיין נוצר ראשון, ואם Meta דוחה את הקבוצה הכלי נעצר - נשאר קמפיין ריק ומושהה, ולא נוצרות מודעות.'
       : '')
   );
   title(failed ? `נמצאו ${failed} בעיות - לא ממשיכים ל---confirm` : 'הבדיקה עברה - שום דבר לא נוצר');

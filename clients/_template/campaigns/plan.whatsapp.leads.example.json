@@ -1,0 +1,33 @@
+{
+  "_הסבר": "דוגמה לקמפיין וואטסאפ במטרת לידים (מ-16.12.2026): optimize_for: \"leads\". הקמפיין נוצר במטרה OUTCOME_LEADS, והקבוצה ביעד WHATSAPP עם האופטימיזציה LEAD_GENERATION (\"Maximize number of leads\" - Meta לומדת מהשיחות שסומנו Lead בוואטסאפ ביזנס, לא מכל שיחה). בלי optimize_for (או \"conversations\") - שיחות, כמו תמיד. הקריאייטיב, הברכה וההודעה המוכנה זהים. Meta פותחת את זה רק לחשבון עם מספיק תוויות Lead (בערך 10 ב-30 יום). ⚠️ בקמפיין חדש --check בודק רק את הקמפיין והקריאייטיבים, לא את הקבוצה (Meta צריכה קמפיין קיים), ולכן האופטימיזציה מוכרעת רק ב---confirm: אם Meta דוחה את הקבוצה, נשאר קמפיין ריק ומושהה ולא נוצרות מודעות. אפשר גם add_to_campaign (הקמפיין הקיים חייב להיות OUTCOME_LEADS, ואז --check בודק גם את הקבוצה) ו-add_to_adset (הקבוצה הקיימת חייבת להיות LEAD_GENERATION). ⚠️ LEAD_GENERATION ביעד WHATSAPP לא מתועד ב-Marketing API (16.12.2026) ועוד לא אומת ביצירה. כל הבלמים זהים: PAUSED, תקרה, dry-run, --check ו---confirm רק אחרי אישור.",
+  "name": "שם הקמפיין",
+  "destination": "whatsapp",
+  "optimize_for": "leads",
+  "ad_sets": [
+    {
+      "name": "שם הקבוצה",
+      "daily_budget_ils": 50,
+      "audience": { "countries": ["IL"], "age_min": 25, "advantage_audience": true }
+    }
+  ],
+  "placements": {
+    "facebook": ["feed", "story", "facebook_reels"],
+    "instagram": ["stream", "story", "reels"]
+  },
+  "headline": "הכותרת שמתחת לתמונה",
+  "whatsapp": {
+    "autofill_message": "ההודעה המוכנה שהלקוח שולח בלחיצה אחת",
+    "greeting": "הודעת הברכה (חובה - Meta דוחה בלעדיה)"
+  },
+  "ads": [
+    {
+      "name": "מודעה 1",
+      "text": "הטקסט הראשי המלא של המודעה",
+      "description": "תיאור אחד (רשות, מופיע רק בפייסבוק)",
+      "placement_images": {
+        "feed": "creatives/ad1-4x5.jpg",
+        "story": "creatives/ad1-9x16.jpg"
+      }
+    }
+  ]
+}
