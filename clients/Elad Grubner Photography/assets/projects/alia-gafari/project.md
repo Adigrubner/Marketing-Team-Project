@@ -197,3 +197,4 @@
 |-------|--------|-----|--------|
 | 11.11.2026 7:30 | קרוסלה נושאית "פינות עבודה" (8 אורך, 2 שלה) - השולחן המעוגל · `Interior/62` · `Interior/65` (סגירה) | אינסטגרם (Collab) · פייסבוק · גוגל ביזנס | [אינסטגרם](https://www.instagram.com/p/DflvGyPFSX2/) · `content/posts/2026-11-11-home-offices-designers/` |
 | 26.11.2026 20:00 | קרוסלה קצרה (5 רוחב) - חדר הטלוויזיה · `Interior/01` · `04` · `06` · `Details/88` · `Designer/178` (סגירה, בפינה האפורה) | אינסטגרם (Collab) · פייסבוק · גוגל ביזנס | [אינסטגרם](https://www.instagram.com/p/DgNts6yFYFd/) · `content/posts/2026-11-26-alia-gafari-tv-room/` |
+| 18.12.2026 9:00 | קרוסלה קצרה (5 רוחב) - המטבח · `Designer/196` (פתיחה, עליא מאחורי האי) · `Interior/43` · `56` · `46` · `57` (סגירה) | אינסטגרם (Collab) · פייסבוק · גוגל ביזנס | [אינסטגרם](https://www.instagram.com/p/DhFLFxnHhvf/) · `content/posts/2026-12-18-alia-gafari-kitchen/` |
